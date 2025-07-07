@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Directory | AIML & DS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+<header>
+  <div class="logo">AIML & DS</div>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li class="dropdown">
+        <a href="#"><i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i></a>
+        <div class="dropdown-content">
+          <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
+          <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
+          <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
+        </div>
+      </li>
+      <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+      <li><a href="directory.html"><i class="fas fa-address-book"></i> Directory</a></li>
+    </ul>
+  </nav>
+</header>
+<main style="padding: 40px;">
+  <h2>Faculty & Student Directory</h2>
+  <input type="text" id="searchInput" onkeyup="searchDirectory()" placeholder="Search for names.."/>
+  <table id="directoryTable">
+    <tr><th>Name</th><th>Role</th><th>Email</th></tr>
+    <tr><td>Dr. Meera Nair</td><td>Professor</td><td>meera@college.edu</td></tr>
+    <tr><td>Rahul S</td><td>Student</td><td>rahul.s@college.edu</td></tr>
+  </table>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
