@@ -3,17 +3,20 @@ let slideIndex = 0;
 const showSlides = () => {
   const slides = document.getElementsByClassName("slides");
   const dots = document.getElementsByClassName("dot");
+  if (slides.length === 0 || dots.length === 0) return; // Only run if carousel exists
   for (let i = 0; i < slides.length; i++) {
     slides[i].style.display = "none";
-    dots[i].classList.remove("active");
+    if (dots[i]) dots[i].classList.remove("active");
   }
   slideIndex++;
   if (slideIndex > slides.length) {slideIndex = 1}
   slides[slideIndex-1].style.display = "block";
-  dots[slideIndex-1].classList.add("active");
+  if (dots[slideIndex-1]) dots[slideIndex-1].classList.add("active");
   setTimeout(showSlides, 4000); 
 };
-showSlides();
+if (document.getElementsByClassName("carousel").length > 0) {
+  showSlides();
+}
 
 // Attendance Toggle
 function toggleAttendance(button) {
@@ -30,8 +33,9 @@ function toggleAttendance(button) {
 
 // Directory Search
 function searchDirectory() {
-  const input = document.getElementById("searchInput").value.toUpperCase();
+  const input = document.getElementById("searchInput")?.value.toUpperCase();
   const table = document.getElementById("directoryTable");
+  if (!input || !table) return;
   const tr = table.getElementsByTagName("tr");
 
   for (let i = 1; i < tr.length; i++) {
