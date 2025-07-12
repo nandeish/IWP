@@ -1,41 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Academics | AIML & DS</title>
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics - AIML & DS Department</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-<header>
-  <div class="logo">AIML & DS</div>
-  <nav>
-    <ul class="nav-links">
-      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
-      <li class="dropdown">
-        <a href="#"><i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i></a>
-        <div class="dropdown-content">
-          <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
-          <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
-          <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="pictures/dept_logo.png" alt="AIML & DS Department Logo" style="height: 40px; margin-right: 10px;">
+                        <span>AIML & DS</span>
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" aria-label="Home"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" aria-label="Academics dropdown" aria-expanded="false">
+                            <i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
+                            <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
+                            <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
+                        </div>
+                    </li>
+                    <li><a href="attendance.html" aria-label="Attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
+                    <li><a href="login.html" aria-label="Login"><i class="fas fa-user"></i> Login</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-content">
+            <h1><i class="fas fa-graduation-cap"></i> Academics</h1>
+            <p>Explore our comprehensive curriculum and academic programs in AI, Machine Learning, and Data Science.</p>
+        </section>
+
+        <section class="academics-content">
+            <div class="course-section">
+                <h2><i class="fas fa-book"></i> Course Structure</h2>
+                <div class="course-grid">
+                    <div class="course-card">
+                        <h3>Semester 1</h3>
+                        <ul>
+                            <li>Introduction to AI & ML</li>
+                            <li>Python Programming</li>
+                            <li>Mathematics for AI</li>
+                            <li>Data Structures</li>
+                        </ul>
+                    </div>
+                    <div class="course-card">
+                        <h3>Semester 2</h3>
+                        <ul>
+                            <li>Machine Learning Fundamentals</li>
+                            <li>Statistics & Probability</li>
+                            <li>Database Management</li>
+                            <li>Web Technologies</li>
+                        </ul>
+                    </div>
+                    <div class="course-card">
+                        <h3>Semester 3</h3>
+                        <ul>
+                            <li>Deep Learning</li>
+                            <li>Natural Language Processing</li>
+                            <li>Computer Vision</li>
+                            <li>Big Data Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="course-card">
+                        <h3>Semester 4</h3>
+                        <ul>
+                            <li>Advanced ML Algorithms</li>
+                            <li>AI Ethics & Governance</li>
+                            <li>Capstone Project</li>
+                            <li>Industry Internship</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="specializations">
+                <h2><i class="fas fa-star"></i> Specializations</h2>
+                <div class="spec-grid">
+                    <div class="spec-card">
+                        <i class="fas fa-brain fa-3x"></i>
+                        <h3>Artificial Intelligence</h3>
+                        <p>Focus on core AI concepts, reasoning, and intelligent systems.</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-chart-line fa-3x"></i>
+                        <h3>Machine Learning</h3>
+                        <p>Advanced algorithms, model training, and predictive analytics.</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-database fa-3x"></i>
+                        <h3>Data Science</h3>
+                        <p>Data analysis, visualization, and statistical modeling.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faculty-info">
+                <h2><i class="fas fa-chalkboard-teacher"></i> Faculty Information</h2>
+                <div class="faculty-list">
+                    <div class="faculty-item">
+                        <img src="pictures/facPUB.jpg" alt="Dr. Meera Nair">
+                        <div class="faculty-details">
+                            <h4>Dr. Meera Nair</h4>
+                            <p>Head of Department</p>
+                            <p>Expertise: AI, ML, Research</p>
+                        </div>
+                    </div>
+                    <div class="faculty-item">
+                        <img src="pictures/DSC00604.jpeg" alt="Rahul S">
+                        <div class="faculty-details">
+                            <h4>Rahul S</h4>
+                            <p>Assistant Professor</p>
+                            <p>Expertise: Data Structures, Python</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-university"></i> AIML & DS Department</h4>
+                <p>Empowering students with cutting-edge AI and Machine Learning education.</p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> Quick Links</h4>
+                <ul>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-envelope"></i> Contact</h4>
+                <p>Email: aiml@college.edu</p>
+                <p>Phone: +91-98765-43210</p>
+            </div>
         </div>
-      </li>
-      <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
-      <li><a href="directory.html"><i class="fas fa-address-book"></i> Directory</a></li>
-      <li><a href="login.html"><i class="fas fa-user"></i> Login</a></li>
-    </ul>
-  </nav>
-</header>
-<main style="padding: 40px;">
-  <h2>Academic Curriculum</h2>
-  <table>
-    <tr><th>Course</th><th>Code</th><th>Credits</th></tr>
-    <tr><td>AI Fundamentals</td><td>AI101</td><td>4</td></tr>
-    <tr><td>Data Structures</td><td>CS102</td><td>3</td></tr>
-    <tr><td>Machine Learning</td><td>ML201</td><td>4</td></tr>
-  </table>
-</main>
-<script src="js/main.js"></script>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AIML & DS Department. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
 </body>
 </html>

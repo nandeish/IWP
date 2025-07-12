@@ -1,40 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Attendance | AIML & DS</title>
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - AIML & DS Department</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-<header>
-  <div class="logo">AIML & DS</div>
-  <nav>
-    <ul class="nav-links">
-      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
-      <li class="dropdown">
-        <a href="#"><i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i></a>
-        <div class="dropdown-content">
-          <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
-          <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
-          <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="pictures/dept_logo.png" alt="AIML & DS Department Logo" style="height: 40px; margin-right: 10px;">
+                        <span>AIML & DS</span>
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" aria-label="Home"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" aria-label="Academics dropdown" aria-expanded="false">
+                            <i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
+                            <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
+                            <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
+                        </div>
+                    </li>
+                    <li><a href="attendance.html" aria-label="Attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
+                    <li><a href="login.html" aria-label="Login"><i class="fas fa-user"></i> Login</a></li>
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-content">
+            <h1><i class="fas fa-clipboard-check"></i> Attendance Management</h1>
+            <p>Track and manage student attendance for all courses and laboratory sessions.</p>
+        </section>
+
+        <section class="attendance-content">
+            <div class="attendance-section">
+                <h2><i class="fas fa-users"></i> Mark Attendance</h2>
+                <div class="attendance-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll Number</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Aakash Kumar</td>
+                                <td>2024AIML001</td>
+                                <td>Machine Learning</td>
+                                <td><span class="status present">Present</span></td>
+                                <td><button class="btn-secondary" onclick="toggleAttendance(this)">Mark Absent</button></td>
+                            </tr>
+                            <tr>
+                                <td>Divya Raj</td>
+                                <td>2024AIML002</td>
+                                <td>Data Science</td>
+                                <td><span class="status absent">Absent</span></td>
+                                <td><button class="btn-secondary" onclick="toggleAttendance(this)">Mark Present</button></td>
+                            </tr>
+                            <tr>
+                                <td>Rahul Sharma</td>
+                                <td>2024AIML003</td>
+                                <td>AI Fundamentals</td>
+                                <td><span class="status present">Present</span></td>
+                                <td><button class="btn-secondary" onclick="toggleAttendance(this)">Mark Absent</button></td>
+                            </tr>
+                            <tr>
+                                <td>Priya Patel</td>
+                                <td>2024AIML004</td>
+                                <td>Deep Learning</td>
+                                <td><span class="status absent">Absent</span></td>
+                                <td><button class="btn-secondary" onclick="toggleAttendance(this)">Mark Present</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="attendance-stats">
+                <h2><i class="fas fa-chart-bar"></i> Attendance Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <span class="stat-number">150</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Present Today</h3>
+                        <span class="stat-number">142</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Absent Today</h3>
+                        <span class="stat-number">8</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Attendance Rate</h3>
+                        <span class="stat-number">94.7%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-university"></i> AIML & DS Department</h4>
+                <p>Empowering students with cutting-edge AI and Machine Learning education.</p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> Quick Links</h4>
+                <ul>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-envelope"></i> Contact</h4>
+                <p>Email: aiml@college.edu</p>
+                <p>Phone: +91-98765-43210</p>
+            </div>
         </div>
-      </li>
-      <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
-      <li><a href="directory.html"><i class="fas fa-address-book"></i> Directory</a></li>
-      <li><a href="login.html"><i class="fas fa-user"></i> Login</a></li>
-    </ul>
-  </nav>
-</header>
-<main style="padding: 40px;">
-  <h2>Mark Attendance</h2>
-  <table>
-    <tr><th>Name</th><th>Action</th></tr>
-    <tr><td>Aakash Kumar</td><td><button onclick="toggleAttendance(this)">Mark Present</button></td></tr>
-    <tr><td>Divya Raj</td><td><button onclick="toggleAttendance(this)">Mark Present</button></td></tr>
-  </table>
-</main>
-<script src="js/main.js"></script>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AIML & DS Department. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function toggleAttendance(button) {
+            const row = button.closest('tr');
+            const statusCell = row.querySelector('.status');
+            const currentStatus = statusCell.textContent;
+            
+            if (currentStatus === 'Present') {
+                statusCell.textContent = 'Absent';
+                statusCell.className = 'status absent';
+                button.textContent = 'Mark Present';
+            } else {
+                statusCell.textContent = 'Present';
+                statusCell.className = 'status present';
+                button.textContent = 'Mark Absent';
+            }
+        }
+    </script>
 </body>
 </html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - AIML & DS Department</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="pictures/dept_logo.png" alt="AIML & DS Department Logo" style="height: 40px; margin-right: 10px;">
+                        <span>AIML & DS</span>
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <!-- Navigation will be dynamically loaded -->
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="analytics-hero">
+            <div class="hero-content">
+                <h1><i class="fas fa-chart-bar"></i> Analytics Dashboard</h1>
+                <p>Comprehensive insights into department performance and student progress.</p>
+            </div>
+        </section>
+
+        <section class="analytics-content">
+            <div class="analytics-grid">
+                <!-- Key Metrics -->
+                <div class="analytics-card metrics-card">
+                    <h3><i class="fas fa-tachometer-alt"></i> Key Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-number">156</span>
+                                <span class="metric-label">Total Students</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-number">12</span>
+                                <span class="metric-label">Faculty Members</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-number">8</span>
+                                <span class="metric-label">Active Courses</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-number">45</span>
+                                <span class="metric-label">Active Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Overview -->
+                <div class="analytics-card attendance-card">
+                    <h3><i class="fas fa-clipboard-check"></i> Attendance Overview</h3>
+                    <div class="attendance-stats">
+                        <div class="attendance-chart">
+                            <div class="chart-bar" style="height: 85%; background: linear-gradient(45deg, #28a745, #20c997);">
+                                <span class="chart-label">AI Fundamentals</span>
+                                <span class="chart-value">85%</span>
+                            </div>
+                            <div class="chart-bar" style="height: 92%; background: linear-gradient(45deg, #007bff, #0056b3);">
+                                <span class="chart-label">Machine Learning</span>
+                                <span class="chart-value">92%</span>
+                            </div>
+                            <div class="chart-bar" style="height: 78%; background: linear-gradient(45deg, #ffc107, #e0a800);">
+                                <span class="chart-label">Data Structures</span>
+                                <span class="chart-value">78%</span>
+                            </div>
+                            <div class="chart-bar" style="height: 88%; background: linear-gradient(45deg, #dc3545, #c82333);">
+                                <span class="chart-label">Python Programming</span>
+                                <span class="chart-value">88%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Trends -->
+                <div class="analytics-card performance-card">
+                    <h3><i class="fas fa-chart-line"></i> Performance Trends</h3>
+                    <div class="performance-chart">
+                        <div class="chart-line">
+                            <div class="line-point" style="left: 0%; top: 20%;"></div>
+                            <div class="line-point" style="left: 25%; top: 35%;"></div>
+                            <div class="line-point" style="left: 50%; top: 45%;"></div>
+                            <div class="line-point" style="left: 75%; top: 60%;"></div>
+                            <div class="line-point" style="left: 100%; top: 75%;"></div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Week 1</span>
+                            <span>Week 2</span>
+                            <span>Week 3</span>
+                            <span>Week 4</span>
+                            <span>Week 5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Analytics -->
+                <div class="analytics-card course-card">
+                    <h3><i class="fas fa-book"></i> Course Analytics</h3>
+                    <div class="course-stats">
+                        <div class="course-item">
+                            <div class="course-header">
+                                <h4>AI Fundamentals</h4>
+                                <span class="course-enrollment">45 students</span>
+                            </div>
+                            <div class="course-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Avg Grade</span>
+                                    <span class="metric-value">B+</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Completion</span>
+                                    <span class="metric-value">92%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Satisfaction</span>
+                                    <span class="metric-value">4.2/5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-header">
+                                <h4>Machine Learning</h4>
+                                <span class="course-enrollment">38 students</span>
+                            </div>
+                            <div class="course-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Avg Grade</span>
+                                    <span class="metric-value">A-</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Completion</span>
+                                    <span class="metric-value">88%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Satisfaction</span>
+                                    <span class="metric-value">4.5/5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Statistics -->
+                <div class="analytics-card project-card">
+                    <h3><i class="fas fa-project-diagram"></i> Project Statistics</h3>
+                    <div class="project-stats">
+                        <div class="project-category">
+                            <div class="category-header">
+                                <h4>Project Status</h4>
+                            </div>
+                            <div class="category-items">
+                                <div class="category-item">
+                                    <span class="item-label">Completed</span>
+                                    <span class="item-value">15</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="item-label">In Progress</span>
+                                    <span class="item-value">25</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="item-label">Planning</span>
+                                    <span class="item-value">5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-category">
+                            <div class="category-header">
+                                <h4>Project Types</h4>
+                            </div>
+                            <div class="category-items">
+                                <div class="category-item">
+                                    <span class="item-label">AI/ML</span>
+                                    <span class="item-value">20</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="item-label">Data Analysis</span>
+                                    <span class="item-value">12</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="item-label">Web Development</span>
+                                    <span class="item-value">8</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="item-label">Research</span>
+                                    <span class="item-value">5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faculty Performance -->
+                <div class="analytics-card faculty-card">
+                    <h3><i class="fas fa-chalkboard-teacher"></i> Faculty Performance</h3>
+                    <div class="faculty-stats">
+                        <div class="faculty-item">
+                            <div class="faculty-info">
+                                <h4>Dr. Meera Nair</h4>
+                                <span class="faculty-role">Professor</span>
+                            </div>
+                            <div class="faculty-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Courses</span>
+                                    <span class="metric-value">3</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Students</span>
+                                    <span class="metric-value">85</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Rating</span>
+                                    <span class="metric-value">4.8/5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faculty-item">
+                            <div class="faculty-info">
+                                <h4>Prof. Rahul S</h4>
+                                <span class="faculty-role">Assistant Professor</span>
+                            </div>
+                            <div class="faculty-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Courses</span>
+                                    <span class="metric-value">2</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Students</span>
+                                    <span class="metric-value">62</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Rating</span>
+                                    <span class="metric-value">4.6/5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-university"></i> AIML & DS Department</h4>
+                <p>Empowering students with cutting-edge AI and Machine Learning education.</p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> Quick Links</h4>
+                <ul>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-envelope"></i> Contact</h4>
+                <p>Email: aiml@college.edu</p>
+                <p>Phone: +91-98765-43210</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AIML & DS Department. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Analytics-specific functionality
+        function loadAnalyticsContent() {
+            if (!isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (!hasPermission('view_analytics')) {
+                alert('Access denied. You do not have permission to view analytics.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Analytics page is already loaded with static content
+            // In a real application, this would load data from an API
+            console.log('Analytics dashboard loaded for user:', currentUser.name);
+        }
+
+        // Initialize analytics when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAnalyticsContent();
+        });
+    </script>
+</body>
+</html> 

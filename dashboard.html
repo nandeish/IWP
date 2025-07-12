@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AIML & DS Department</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="pictures/dept_logo.png" alt="AIML & DS Department Logo" style="height: 40px; margin-right: 10px;">
+                        <span>AIML & DS</span>
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <!-- Navigation will be dynamically loaded -->
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="dashboard-hero">
+            <div class="hero-content">
+                <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                <p>Welcome back! Here's your personalized overview.</p>
+            </div>
+        </section>
+
+        <section class="dashboard-content">
+            <div class="dashboard-grid">
+                <!-- Quick Stats -->
+                <div class="dashboard-card stats-card">
+                    <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="attendanceRate">85%</span>
+                                <span class="stat-label">Attendance</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="activeProjects">3</span>
+                                <span class="stat-label">Active Projects</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="coursesEnrolled">6</span>
+                                <span class="stat-label">Courses</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="averageGrade">A-</span>
+                                <span class="stat-label">Avg Grade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-card activity-card">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <!-- Activity items will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dashboard-card actions-card">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div class="actions-grid" id="quickActions">
+                        <!-- Quick actions will be loaded based on user role -->
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="dashboard-card notifications-card">
+                    <h3><i class="fas fa-bell"></i> Notifications</h3>
+                    <div class="notifications-list" id="notificationsList">
+                        <!-- Notifications will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Upcoming Deadlines -->
+                <div class="dashboard-card deadlines-card">
+                    <h3><i class="fas fa-clock"></i> Upcoming Deadlines</h3>
+                    <div class="deadlines-list" id="deadlinesList">
+                        <!-- Deadlines will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Performance Chart -->
+                <div class="dashboard-card chart-card">
+                    <h3><i class="fas fa-chart-area"></i> Performance Overview</h3>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-university"></i> AIML & DS Department</h4>
+                <p>Empowering students with cutting-edge AI and Machine Learning education.</p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> Quick Links</h4>
+                <ul>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-envelope"></i> Contact</h4>
+                <p>Email: aiml@college.edu</p>
+                <p>Phone: +91-98765-43210</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AIML & DS Department. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Dashboard-specific functionality
+        function loadDashboardContent() {
+            if (!isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            loadQuickStats();
+            loadRecentActivity();
+            loadQuickActions();
+            loadNotifications();
+            loadDeadlines();
+            loadPerformanceChart();
+        }
+
+        function loadQuickStats() {
+            // Load stats based on user role
+            if (userRole === ROLES.STUDENT) {
+                document.getElementById('attendanceRate').textContent = '85%';
+                document.getElementById('activeProjects').textContent = '3';
+                document.getElementById('coursesEnrolled').textContent = '6';
+                document.getElementById('averageGrade').textContent = 'A-';
+            } else if (userRole === ROLES.FACULTY) {
+                document.getElementById('attendanceRate').textContent = '93%';
+                document.getElementById('activeProjects').textContent = '15';
+                document.getElementById('coursesEnrolled').textContent = '4';
+                document.getElementById('averageGrade').textContent = 'B+';
+            } else if (userRole === ROLES.ADMIN) {
+                document.getElementById('attendanceRate').textContent = '89%';
+                document.getElementById('activeProjects').textContent = '25';
+                document.getElementById('coursesEnrolled').textContent = '12';
+                document.getElementById('averageGrade').textContent = 'A-';
+            }
+        }
+
+        function loadRecentActivity() {
+            const activityList = document.getElementById('activityList');
+            let activities = [];
+
+            if (userRole === ROLES.STUDENT) {
+                activities = [
+                    { icon: 'fas fa-check', text: 'Marked attendance for AI Fundamentals', time: '2 hours ago' },
+                    { icon: 'fas fa-upload', text: 'Submitted project proposal', time: '1 day ago' },
+                    { icon: 'fas fa-book', text: 'Accessed course materials', time: '2 days ago' },
+                    { icon: 'fas fa-user', text: 'Updated profile information', time: '3 days ago' }
+                ];
+            } else if (userRole === ROLES.FACULTY) {
+                activities = [
+                    { icon: 'fas fa-clipboard-check', text: 'Marked attendance for 45 students', time: '1 hour ago' },
+                    { icon: 'fas fa-file-alt', text: 'Graded project submissions', time: '3 hours ago' },
+                    { icon: 'fas fa-chart-bar', text: 'Generated attendance report', time: '1 day ago' },
+                    { icon: 'fas fa-edit', text: 'Updated course syllabus', time: '2 days ago' }
+                ];
+            } else if (userRole === ROLES.ADMIN) {
+                activities = [
+                    { icon: 'fas fa-user-plus', text: 'Added new faculty member', time: '30 minutes ago' },
+                    { icon: 'fas fa-cog', text: 'Updated system settings', time: '2 hours ago' },
+                    { icon: 'fas fa-chart-line', text: 'Generated analytics report', time: '1 day ago' },
+                    { icon: 'fas fa-database', text: 'Backed up system data', time: '2 days ago' }
+                ];
+            }
+
+            activityList.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="${activity.icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>${activity.text}</p>
+                        <span class="activity-time">${activity.time}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadQuickActions() {
+            const quickActions = document.getElementById('quickActions');
+            let actions = [];
+
+            if (userRole === ROLES.STUDENT) {
+                actions = [
+                    { icon: 'fas fa-clipboard-check', text: 'Mark Attendance', action: 'markAttendance()' },
+                    { icon: 'fas fa-upload', text: 'Submit Assignment', action: 'submitAssignment()' },
+                    { icon: 'fas fa-calendar', text: 'View Schedule', action: 'viewSchedule()' },
+                    { icon: 'fas fa-book', text: 'Access Materials', action: 'accessMaterials()' }
+                ];
+            } else if (userRole === ROLES.FACULTY) {
+                actions = [
+                    { icon: 'fas fa-clipboard-list', text: 'Take Attendance', action: 'takeAttendance()' },
+                    { icon: 'fas fa-file-alt', text: 'Grade Assignments', action: 'gradeAssignments()' },
+                    { icon: 'fas fa-chart-bar', text: 'View Analytics', action: 'viewAnalytics()' },
+                    { icon: 'fas fa-edit', text: 'Update Syllabus', action: 'updateSyllabus()' }
+                ];
+            } else if (userRole === ROLES.ADMIN) {
+                actions = [
+                    { icon: 'fas fa-user-plus', text: 'Add User', action: 'addUser()' },
+                    { icon: 'fas fa-cog', text: 'System Settings', action: 'systemSettings()' },
+                    { icon: 'fas fa-chart-line', text: 'Analytics', action: 'viewAnalytics()' },
+                    { icon: 'fas fa-database', text: 'Backup Data', action: 'backupData()' }
+                ];
+            }
+
+            quickActions.innerHTML = actions.map(action => `
+                <button class="action-btn" onclick="${action.action}">
+                    <i class="${action.icon}"></i>
+                    <span>${action.text}</span>
+                </button>
+            `).join('');
+        }
+
+        function loadNotifications() {
+            const notificationsList = document.getElementById('notificationsList');
+            let notifications = [];
+
+            if (userRole === ROLES.STUDENT) {
+                notifications = [
+                    { type: 'info', text: 'New assignment posted in AI Fundamentals', time: '1 hour ago' },
+                    { type: 'warning', text: 'Attendance below 75% in Machine Learning', time: '2 hours ago' },
+                    { type: 'success', text: 'Project proposal approved', time: '1 day ago' },
+                    { type: 'info', text: 'Lab session scheduled for tomorrow', time: '2 days ago' }
+                ];
+            } else if (userRole === ROLES.FACULTY) {
+                notifications = [
+                    { type: 'info', text: 'New student enrolled in your course', time: '30 minutes ago' },
+                    { type: 'warning', text: 'Low attendance in Data Structures class', time: '1 hour ago' },
+                    { type: 'success', text: 'All assignments graded successfully', time: '2 hours ago' },
+                    { type: 'info', text: 'Department meeting scheduled', time: '1 day ago' }
+                ];
+            } else if (userRole === ROLES.ADMIN) {
+                notifications = [
+                    { type: 'info', text: 'System maintenance scheduled', time: '15 minutes ago' },
+                    { type: 'warning', text: 'Storage space running low', time: '1 hour ago' },
+                    { type: 'success', text: 'Backup completed successfully', time: '2 hours ago' },
+                    { type: 'info', text: 'New faculty account created', time: '1 day ago' }
+                ];
+            }
+
+            notificationsList.innerHTML = notifications.map(notification => `
+                <div class="notification-item ${notification.type}">
+                    <div class="notification-icon">
+                        <i class="fas fa-${notification.type === 'success' ? 'check' : notification.type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                    </div>
+                    <div class="notification-content">
+                        <p>${notification.text}</p>
+                        <span class="notification-time">${notification.time}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadDeadlines() {
+            const deadlinesList = document.getElementById('deadlinesList');
+            let deadlines = [];
+
+            if (userRole === ROLES.STUDENT) {
+                deadlines = [
+                    { title: 'AI Project Submission', date: '2025-02-15', type: 'project' },
+                    { title: 'Machine Learning Quiz', date: '2025-01-25', type: 'quiz' },
+                    { title: 'Data Structures Assignment', date: '2025-01-30', type: 'assignment' },
+                    { title: 'Final Exam', date: '2025-03-15', type: 'exam' }
+                ];
+            } else if (userRole === ROLES.FACULTY) {
+                deadlines = [
+                    { title: 'Grade Submissions', date: '2025-01-20', type: 'grading' },
+                    { title: 'Course Evaluation', date: '2025-01-25', type: 'evaluation' },
+                    { title: 'Research Paper Review', date: '2025-02-01', type: 'research' },
+                    { title: 'Department Meeting', date: '2025-01-22', type: 'meeting' }
+                ];
+            } else if (userRole === ROLES.ADMIN) {
+                deadlines = [
+                    { title: 'System Maintenance', date: '2025-01-20', type: 'maintenance' },
+                    { title: 'User Account Review', date: '2025-01-25', type: 'review' },
+                    { title: 'Budget Planning', date: '2025-02-01', type: 'budget' },
+                    { title: 'Annual Report', date: '2025-03-01', type: 'report' }
+                ];
+            }
+
+            deadlinesList.innerHTML = deadlines.map(deadline => `
+                <div class="deadline-item ${deadline.type}">
+                    <div class="deadline-icon">
+                        <i class="fas fa-${deadline.type === 'project' ? 'project-diagram' : deadline.type === 'quiz' ? 'question-circle' : deadline.type === 'assignment' ? 'file-alt' : deadline.type === 'exam' ? 'graduation-cap' : deadline.type === 'grading' ? 'check-double' : deadline.type === 'evaluation' ? 'star' : deadline.type === 'research' ? 'microscope' : deadline.type === 'meeting' ? 'users' : deadline.type === 'maintenance' ? 'tools' : deadline.type === 'review' ? 'user-check' : deadline.type === 'budget' ? 'dollar-sign' : 'file-alt'}"></i>
+                    </div>
+                    <div class="deadline-content">
+                        <h4>${deadline.title}</h4>
+                        <span class="deadline-date">${deadline.date}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadPerformanceChart() {
+            // Simple chart implementation (in real app, use Chart.js or similar)
+            const chartContainer = document.getElementById('performanceChart');
+            if (chartContainer) {
+                chartContainer.innerHTML = `
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <p>Performance data visualization</p>
+                        <small>Chart library integration required</small>
+                    </div>
+                `;
+            }
+        }
+
+        // Action functions
+        function markAttendance() {
+            alert('Redirecting to attendance page...');
+            window.location.href = 'attendance.html';
+        }
+
+        function submitAssignment() {
+            alert('Assignment submission portal coming soon...');
+        }
+
+        function viewSchedule() {
+            alert('Schedule viewer coming soon...');
+        }
+
+        function accessMaterials() {
+            alert('Course materials portal coming soon...');
+        }
+
+        function takeAttendance() {
+            window.location.href = 'attendance.html';
+        }
+
+        function gradeAssignments() {
+            alert('Grading portal coming soon...');
+        }
+
+        function viewAnalytics() {
+            window.location.href = 'analytics.html';
+        }
+
+        function updateSyllabus() {
+            alert('Syllabus editor coming soon...');
+        }
+
+        function addUser() {
+            alert('User management portal coming soon...');
+        }
+
+        function systemSettings() {
+            alert('System settings coming soon...');
+        }
+
+        function backupData() {
+            alert('Backup process initiated...');
+        }
+
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardContent();
+        });
+    </script>
+</body>
+</html> 

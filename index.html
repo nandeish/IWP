@@ -3,144 +3,240 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AIML & DS | Department</title>
+  <meta name="description" content="AIML & DS Department - Christ (Deemed-to-be) University">
+  <meta name="keywords" content="AI, Machine Learning, Data Science, University, Education">
+  <title>Department of AI, ML and Data Science</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <header>
-  <div class="logo">AIML & DS</div>
-  <nav>
-    <ul class="nav-links">
-      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
-      <li class="dropdown">
-        <a href="#"><i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i></a>
-        <div class="dropdown-content">
-          <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
-          <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
-          <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
-        </div>
-      </li>
-      <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
-      <li><a href="directory.html"><i class="fas fa-address-book"></i> Directory</a></li>
-      <li><a href="login.html"><i class="fas fa-user"></i> Login</a></li>
-    </ul>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html">
+          <img src="pictures/dept_logo.png" alt="AIML & DS Department Logo" style="height: 40px; margin-right: 10px;">
+          <span>AIML & DS</span>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-label="Home"><i class="fas fa-home"></i> Home</a></li>
+        <li class="dropdown">
+          <a href="#" aria-label="Academics dropdown" aria-expanded="false">
+            <i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i>
+          </a>
+          <div class="dropdown-content">
+            <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
+            <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
+            <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
+          </div>
+        </li>
+        <li><a href="attendance.html" aria-label="Attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+        <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
+        <li><a href="login.html" aria-label="Login"><i class="fas fa-user"></i> Login</a></li>
+      </ul>
+      <div class="nav-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
   </nav>
 </header>
 
-<section class="carousel">
-  <div class="slides active">
-    <img src="pictures/banner.jpg" alt="Banner 1">
-  </div>
-  <div class="slides">
-    <img src="pictures/cs_fill.jpg" alt="Banner 2">
-  </div>
-  <div class="slides">
-    <img src="pictures/293874835_2021-06-28_12-24-23.jpg" alt="Banner 3">
-  </div>
+<main>
+  <section class="hero-content">
+    <h1><i class="fas fa-brain"></i> Welcome to AIML & DS Department</h1>
+    <p>Empowering students with cutting-edge AI and Machine Learning education at Christ (Deemed-to-be) University.</p>
+  </section>
 
-  <div class="carousel-buttons">
-    <span class="dot active"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-  </div>
-</section>
-
-<section class="features">
-  <div class="card">
-    <i class="fas fa-book fa-4x" style="color:#ffd700;margin-bottom:18px;"></i>
-    <h3>Academics</h3>
-    <p>Explore syllabus, course structure, and curriculum planning.</p>
-  </div>
-  <div class="card">
-    <i class="fas fa-flask fa-4x" style="color:#ffd700;margin-bottom:18px;"></i>
-    <h3>Labs</h3>
-    <p>Find lab schedules, resources, and lab manuals.</p>
-  </div>
-  <div class="card">
-    <i class="fas fa-clipboard-check fa-4x" style="color:#ffd700;margin-bottom:18px;"></i>
-    <h3>Attendance</h3>
-    <p>Track, mark, and monitor student attendance.</p>
-  </div>
-  <div class="card">
-    <i class="fas fa-project-diagram fa-4x" style="color:#ffd700;margin-bottom:18px;"></i>
-    <h3>Projects</h3>
-    <p>Manage student projects with progress tracking.</p>
-  </div>
-  <div class="card">
-    <i class="fas fa-address-book fa-4x" style="color:#ffd700;margin-bottom:18px;"></i>
-    <h3>Directory</h3>
-    <p>Faculty and student contact information, all in one place.</p>
-  </div>
-</section>
-
-<section class="about-dept">
-  <h2>About the Department</h2>
-  <p>The Department of Artificial Intelligence, Machine Learning, and Data Science at Christ (Deemed-to-be) University is dedicated to excellence in teaching, research, and innovation. Our mission is to empower students with cutting-edge knowledge and skills, preparing them for impactful careers in technology and research. The department boasts a vibrant community of faculty, students, and researchers, and is known for its interdisciplinary approach, industry collaborations, and a strong focus on real-world problem solving.</p>
-</section>
-
-<section class="faculty-profiles">
-  <h2>Faculty Profiles</h2>
-  <div style="display:flex;flex-wrap:wrap;gap:32px;justify-content:center;">
-    <div class="faculty-card">
-      <img src="pictures/facPUB.jpg" alt="Dr. Meera Nair" style="width:90px;height:90px;border-radius:50%;object-fit:cover;margin-bottom:10px;">
-      <h4 style="color:#ffd700;margin:8px 0 4px 0;">Dr. Meera Nair</h4>
-      <p style="margin:0 0 4px 0;">Professor & Head</p>
-      <p style="font-size:0.97em;color:#ccc;">AI, ML, Data Science, Research</p>
+  <section class="carousel" aria-label="Department Banner Carousel">
+    <div class="slides active">
+      <img src="pictures/banner.jpg" alt="Department Banner" loading="lazy">
     </div>
-    <div class="faculty-card">
-      <img src="pictures/DSC00604.jpeg" alt="Rahul S" style="width:90px;height:90px;border-radius:50%;object-fit:cover;margin-bottom:10px;">
-      <h4 style="color:#ffd700;margin:8px 0 4px 0;">Rahul S</h4>
-      <p style="margin:0 0 4px 0;">Assistant Professor</p>
-      <p style="font-size:0.97em;color:#ccc;">Data Structures, Python, Labs</p>
+    <div class="slides">
+      <img src="pictures/cs_fill.jpg" alt="Computer Science Department" loading="lazy">
     </div>
-    <!-- Add more faculty as needed -->
-  </div>
-</section>
+    <div class="slides">
+      <img src="pictures/293874835_2021-06-28_12-24-23.jpg" alt="Department Activities" loading="lazy">
+    </div>
 
-<section class="achievements">
-  <h2>Student Achievements</h2>
-  <ul class="horizontal-scroll">
-    <li>Team led by Sneha M won 1st place in the National Hackathon 2024.</li>
-    <li>Deepak R's project on Chatbots featured in a leading tech magazine.</li>
-    <li>Multiple students placed in top tech companies like Google, Microsoft, and Infosys.</li>
-  </ul>
-</section>
+    <div class="carousel-buttons" role="tablist" aria-label="Carousel navigation">
+      <span class="dot active" role="tab" aria-selected="true" aria-label="Slide 1"></span>
+      <span class="dot" role="tab" aria-selected="false" aria-label="Slide 2"></span>
+      <span class="dot" role="tab" aria-selected="false" aria-label="Slide 3"></span>
+    </div>
+  </section>
 
-<section class="events-news">
-  <h2>Events & News</h2>
-  <ul class="horizontal-scroll">
-    <li>AI & Data Science Symposium - August 2025</li>
-    <li>Workshop: Python for Data Science - July 2025</li>
-    <li>Recent MoU signed with Tech Innovators Pvt. Ltd. for research collaboration</li>
-  </ul>
-</section>
+  <section class="features" aria-label="Department Features">
+    <div class="card" tabindex="0">
+      <i class="fas fa-book fa-4x" aria-hidden="true"></i>
+      <h3>Academics</h3>
+      <p>Explore syllabus, course structure, and curriculum planning.</p>
+      <a href="academics.html" class="card-link" aria-label="Learn more about academics">Learn More →</a>
+    </div>
+    <div class="card" tabindex="0">
+      <i class="fas fa-flask fa-4x" aria-hidden="true"></i>
+      <h3>Labs</h3>
+      <p>Find lab schedules, resources, and lab manuals.</p>
+      <a href="labs.html" class="card-link" aria-label="Learn more about labs">Learn More →</a>
+    </div>
+    <div class="card" tabindex="0">
+      <i class="fas fa-clipboard-check fa-4x" aria-hidden="true"></i>
+      <h3>Attendance</h3>
+      <p>Track, mark, and monitor student attendance.</p>
+      <a href="attendance.html" class="card-link" aria-label="Learn more about attendance">Learn More →</a>
+    </div>
+    <div class="card" tabindex="0">
+      <i class="fas fa-project-diagram fa-4x" aria-hidden="true"></i>
+      <h3>Projects</h3>
+      <p>Manage student projects with progress tracking.</p>
+      <a href="projects.html" class="card-link" aria-label="Learn more about projects">Learn More →</a>
+    </div>
+    <div class="card" tabindex="0">
+      <i class="fas fa-address-book fa-4x" aria-hidden="true"></i>
+      <h3>Directory</h3>
+      <p>Faculty and student contact information, all in one place.</p>
+      <a href="directory.html" class="card-link" aria-label="Learn more about directory">Learn More →</a>
+    </div>
+  </section>
 
-<section class="contact-location">
-  <h2>Contact & Location</h2>
-  <p>AIML & DS Department, Christ (Deemed-to-be) University, India<br>Email: info@college.edu<br>Phone: +91-12345-67890</p>
-  <div style="text-align:center;margin-top:18px;">
-    <img src="pictures/dep-land-banner.jpg" alt="Department Location" style="width:320px;max-width:90vw;border-radius:10px;box-shadow:0 0 8px #ffd70022;">
-  </div>
-</section>
+  <section class="about-dept" aria-label="About the Department">
+    <h2>About the Department</h2>
+    <p>The Department of Artificial Intelligence, Machine Learning, and Data Science at Christ (Deemed-to-be) University is dedicated to excellence in teaching, research, and innovation. Our mission is to empower students with cutting-edge knowledge and skills, preparing them for impactful careers in technology and research. The department boasts a vibrant community of faculty, students, and researchers, and is known for its interdisciplinary approach, industry collaborations, and a strong focus on real-world problem solving.</p>
+    <div class="stats-container">
+      <div class="stat-item">
+        <span class="stat-number">150+</span>
+        <span class="stat-label">Students</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">15+</span>
+        <span class="stat-label">Faculty</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">Projects</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">95%</span>
+        <span class="stat-label">Placement</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="faculty-profiles" aria-label="Faculty Profiles">
+    <h2>Faculty Profiles</h2>
+    <div class="faculty-grid">
+      <div class="faculty-card" tabindex="0">
+        <img src="pictures/facPUB.jpg" alt="Dr. Meera Nair" loading="lazy">
+        <h4>Dr. Meera Nair</h4>
+        <p class="faculty-title">Professor & Head</p>
+        <p class="faculty-expertise">AI, ML, Data Science, Research</p>
+        <div class="faculty-social">
+          <a href="#" aria-label="Email Dr. Meera Nair"><i class="fas fa-envelope"></i></a>
+          <a href="#" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="faculty-card" tabindex="0">
+        <img src="pictures/DSC00604.jpeg" alt="Rahul S" loading="lazy">
+        <h4>Rahul S</h4>
+        <p class="faculty-title">Assistant Professor</p>
+        <p class="faculty-expertise">Data Structures, Python, Labs</p>
+        <div class="faculty-social">
+          <a href="#" aria-label="Email Rahul S"><i class="fas fa-envelope"></i></a>
+          <a href="#" aria-label="LinkedIn profile"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <!-- Add more faculty as needed -->
+    </div>
+  </section>
+
+  <section class="achievements" aria-label="Student Achievements">
+    <h2>Student Achievements</h2>
+    <ul class="horizontal-scroll">
+      <li>
+        <i class="fas fa-trophy" aria-hidden="true"></i>
+        <span>Team led by Sneha M won 1st place in the National Hackathon 2024.</span>
+      </li>
+      <li>
+        <i class="fas fa-star" aria-hidden="true"></i>
+        <span>Deepak R's project on Chatbots featured in a leading tech magazine.</span>
+      </li>
+      <li>
+        <i class="fas fa-medal" aria-hidden="true"></i>
+        <span>Multiple students placed in top tech companies like Google, Microsoft, and Infosys.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="events-news" aria-label="Events and News">
+    <h2>Events & News</h2>
+    <ul class="horizontal-scroll">
+      <li>
+        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+        <span>AI & Data Science Symposium - August 2025</span>
+      </li>
+      <li>
+        <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
+        <span>Workshop: Python for Data Science - July 2025</span>
+      </li>
+      <li>
+        <i class="fas fa-handshake" aria-hidden="true"></i>
+        <span>Recent MoU signed with Tech Innovators Pvt. Ltd. for research collaboration</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="contact-location" aria-label="Contact and Location">
+    <h2>Contact & Location</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+        <p>AIML & DS Department, Christ (Deemed-to-be) University, India</p>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <p>Email: info@college.edu</p>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone" aria-hidden="true"></i>
+        <p>Phone: +91-12345-67890</p>
+      </div>
+    </div>
+    <div class="location-image">
+      <img src="pictures/banner.jpg" alt="Department Location" loading="lazy">
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="footer-container">
-    <div>
-      <h4>Vision</h4>
-      <p>Excellence and Service</p>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4><i class="fas fa-university"></i> AIML & DS Department</h4>
+      <p>Empowering students with cutting-edge AI and Machine Learning education.</p>
     </div>
-    <div>
-      <h4>Quick Links</h4>
-      <p><a href="#">Academics</a> | <a href="#">Labs</a></p>
+    <div class="footer-section">
+      <h4><i class="fas fa-link"></i> Quick Links</h4>
+      <ul>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="labs.html">Labs</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="directory.html">Directory</a></li>
+      </ul>
     </div>
-    <div>
-      <h4>Contact</h4>
-      <p>AIML Dept, Christ(Deemed-to-be) University, India<br>Email: info@college.edu</p>
+    <div class="footer-section">
+      <h4><i class="fas fa-envelope"></i> Contact</h4>
+      <p>Email: aiml@college.edu</p>
+      <p>Phone: +91-98765-43210</p>
     </div>
   </div>
-  <p>&copy; 2025 AIML & DS Department</p>
+  <div class="footer-bottom">
+    <p>&copy; 2025 AIML & DS Department. All rights reserved.</p>
+  </div>
 </footer>
 
 <script src="js/main.js"></script>

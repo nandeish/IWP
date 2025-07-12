@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - AIML & DS Department</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="pictures/dept_logo.png" alt="AIML & DS Department Logo" style="height: 40px; margin-right: 10px;">
+                        <span>AIML & DS</span>
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <!-- Navigation will be dynamically loaded -->
+                </ul>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="admin-hero">
+            <div class="hero-content">
+                <h1><i class="fas fa-cog"></i> Admin Panel</h1>
+                <p>System administration and user management dashboard.</p>
+            </div>
+        </section>
+
+        <section class="admin-content">
+            <div class="admin-grid">
+                <!-- User Management -->
+                <div class="admin-card user-management-card">
+                    <h3><i class="fas fa-users-cog"></i> User Management</h3>
+                    <div class="user-controls">
+                        <button onclick="addNewUser()" class="btn-primary">
+                            <i class="fas fa-user-plus"></i> Add User
+                        </button>
+                        <button onclick="bulkImport()" class="btn-secondary">
+                            <i class="fas fa-file-import"></i> Bulk Import
+                        </button>
+                        <button onclick="exportUsers()" class="btn-secondary">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                    <div class="user-filters">
+                        <input type="text" id="userSearch" placeholder="Search users..." class="search-input">
+                        <select id="roleFilter" class="filter-select">
+                            <option value="">All Roles</option>
+                            <option value="student">Students</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="admin">Admins</option>
+                        </select>
+                    </div>
+                    <table id="userTable">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-user"></i> Name</th>
+                                <th><i class="fas fa-envelope"></i> Email</th>
+                                <th><i class="fas fa-user-tag"></i> Role</th>
+                                <th><i class="fas fa-calendar"></i> Created</th>
+                                <th><i class="fas fa-status"></i> Status</th>
+                                <th><i class="fas fa-actions"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Aakash Kumar</td>
+                                <td>aakash.k@college.edu</td>
+                                <td><span class="role student">Student</span></td>
+                                <td>2024-09-01</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button onclick="editUser('STU001')" class="btn-small">Edit</button>
+                                    <button onclick="toggleUserStatus('STU001')" class="btn-small">Deactivate</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Dr. Meera Nair</td>
+                                <td>meera@college.edu</td>
+                                <td><span class="role faculty">Faculty</span></td>
+                                <td>2024-08-15</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button onclick="editUser('FAC001')" class="btn-small">Edit</button>
+                                    <button onclick="toggleUserStatus('FAC001')" class="btn-small">Deactivate</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Admin User</td>
+                                <td>admin@college.edu</td>
+                                <td><span class="role admin">Admin</span></td>
+                                <td>2024-08-01</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button onclick="editUser('ADM001')" class="btn-small">Edit</button>
+                                    <button onclick="toggleUserStatus('ADM001')" class="btn-small">Deactivate</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- System Settings -->
+                <div class="admin-card settings-card">
+                    <h3><i class="fas fa-cogs"></i> System Settings</h3>
+                    <div class="settings-section">
+                        <h4><i class="fas fa-shield-alt"></i> Security Settings</h4>
+                        <div class="setting-item">
+                            <label>Session Timeout (minutes)</label>
+                            <input type="number" value="30" min="5" max="120" class="setting-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>Password Policy</label>
+                            <select class="setting-select">
+                                <option>Strong (8+ chars, symbols)</option>
+                                <option>Medium (6+ chars)</option>
+                                <option>Weak (4+ chars)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Two-Factor Authentication</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <h4><i class="fas fa-bell"></i> Notification Settings</h4>
+                        <div class="setting-item">
+                            <label>Email Notifications</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>SMS Notifications</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>System Alerts</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="settings-actions">
+                        <button onclick="saveSettings()" class="btn-primary">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                        <button onclick="resetSettings()" class="btn-secondary">
+                            <i class="fas fa-undo"></i> Reset to Default
+                        </button>
+                    </div>
+                </div>
+
+                <!-- System Monitoring -->
+                <div class="admin-card monitoring-card">
+                    <h3><i class="fas fa-server"></i> System Monitoring</h3>
+                    <div class="monitoring-stats">
+                        <div class="monitor-item">
+                            <div class="monitor-icon">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <div class="monitor-info">
+                                <span class="monitor-label">CPU Usage</span>
+                                <span class="monitor-value">45%</span>
+                            </div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-icon">
+                                <i class="fas fa-memory"></i>
+                            </div>
+                            <div class="monitor-info">
+                                <span class="monitor-label">Memory Usage</span>
+                                <span class="monitor-value">62%</span>
+                            </div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-icon">
+                                <i class="fas fa-hdd"></i>
+                            </div>
+                            <div class="monitor-info">
+                                <span class="monitor-label">Storage Usage</span>
+                                <span class="monitor-value">78%</span>
+                            </div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="monitor-info">
+                                <span class="monitor-label">Network</span>
+                                <span class="monitor-value">Good</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="system-logs">
+                        <h4><i class="fas fa-file-alt"></i> Recent System Logs</h4>
+                        <div class="log-entries">
+                            <div class="log-entry info">
+                                <span class="log-time">10:30 AM</span>
+                                <span class="log-message">User login: aakash.k@college.edu</span>
+                            </div>
+                            <div class="log-entry warning">
+                                <span class="log-time">10:25 AM</span>
+                                <span class="log-message">High memory usage detected</span>
+                            </div>
+                            <div class="log-entry success">
+                                <span class="log-time">10:20 AM</span>
+                                <span class="log-message">Database backup completed</span>
+                            </div>
+                            <div class="log-entry error">
+                                <span class="log-time">10:15 AM</span>
+                                <span class="log-message">Failed login attempt: unknown@college.edu</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backup & Maintenance -->
+                <div class="admin-card backup-card">
+                    <h3><i class="fas fa-database"></i> Backup & Maintenance</h3>
+                    <div class="backup-section">
+                        <h4><i class="fas fa-cloud-upload-alt"></i> Backup Status</h4>
+                        <div class="backup-info">
+                            <div class="backup-item">
+                                <span class="backup-label">Last Backup</span>
+                                <span class="backup-value">2025-01-15 02:00 AM</span>
+                            </div>
+                            <div class="backup-item">
+                                <span class="backup-label">Next Backup</span>
+                                <span class="backup-value">2025-01-16 02:00 AM</span>
+                            </div>
+                            <div class="backup-item">
+                                <span class="backup-label">Backup Size</span>
+                                <span class="backup-value">2.3 GB</span>
+                            </div>
+                        </div>
+                        <div class="backup-actions">
+                            <button onclick="createBackup()" class="btn-primary">
+                                <i class="fas fa-download"></i> Create Backup
+                            </button>
+                            <button onclick="restoreBackup()" class="btn-secondary">
+                                <i class="fas fa-upload"></i> Restore
+                            </button>
+                        </div>
+                    </div>
+                    <div class="maintenance-section">
+                        <h4><i class="fas fa-tools"></i> Maintenance</h4>
+                        <div class="maintenance-tasks">
+                            <div class="task-item">
+                                <span class="task-name">Database Optimization</span>
+                                <button onclick="runMaintenance('db_optimize')" class="btn-small">Run</button>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-name">Cache Clear</span>
+                                <button onclick="runMaintenance('cache_clear')" class="btn-small">Run</button>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-name">Log Cleanup</span>
+                                <button onclick="runMaintenance('log_cleanup')" class="btn-small">Run</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports & Analytics -->
+                <div class="admin-card reports-card">
+                    <h3><i class="fas fa-chart-pie"></i> Reports & Analytics</h3>
+                    <div class="reports-section">
+                        <h4><i class="fas fa-file-chart"></i> Generate Reports</h4>
+                        <div class="report-options">
+                            <div class="report-option">
+                                <label>User Activity Report</label>
+                                <button onclick="generateReport('user_activity')" class="btn-small">Generate</button>
+                            </div>
+                            <div class="report-option">
+                                <label>System Performance Report</label>
+                                <button onclick="generateReport('system_performance')" class="btn-small">Generate</button>
+                            </div>
+                            <div class="report-option">
+                                <label>Security Audit Report</label>
+                                <button onclick="generateReport('security_audit')" class="btn-small">Generate</button>
+                            </div>
+                            <div class="report-option">
+                                <label>Usage Statistics Report</label>
+                                <button onclick="generateReport('usage_stats')" class="btn-small">Generate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analytics-section">
+                        <h4><i class="fas fa-chart-line"></i> Quick Analytics</h4>
+                        <div class="analytics-summary">
+                            <div class="analytics-item">
+                                <span class="analytics-label">Active Users Today</span>
+                                <span class="analytics-value">45</span>
+                            </div>
+                            <div class="analytics-item">
+                                <span class="analytics-label">Failed Login Attempts</span>
+                                <span class="analytics-value">3</span>
+                            </div>
+                            <div class="analytics-item">
+                                <span class="analytics-label">System Uptime</span>
+                                <span class="analytics-value">99.8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-university"></i> AIML & DS Department</h4>
+                <p>Empowering students with cutting-edge AI and Machine Learning education.</p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-link"></i> Quick Links</h4>
+                <ul>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="labs.html">Labs</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-envelope"></i> Contact</h4>
+                <p>Email: aiml@college.edu</p>
+                <p>Phone: +91-98765-43210</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AIML & DS Department. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Admin-specific functionality
+        function loadAdminContent() {
+            if (!isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (!hasPermission('manage_users')) {
+                alert('Access denied. You do not have permission to access the admin panel.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            console.log('Admin panel loaded for user:', currentUser.name);
+        }
+
+        // User management functions
+        function addNewUser() {
+            alert('User creation form coming soon...');
+        }
+
+        function bulkImport() {
+            alert('Bulk import functionality coming soon...');
+        }
+
+        function exportUsers() {
+            alert('Exporting user data...');
+        }
+
+        function editUser(userId) {
+            alert(`Editing user: ${userId}`);
+        }
+
+        function toggleUserStatus(userId) {
+            alert(`Toggling status for user: ${userId}`);
+        }
+
+        // Settings functions
+        function saveSettings() {
+            alert('Settings saved successfully!');
+        }
+
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all settings to default?')) {
+                alert('Settings reset to default values.');
+            }
+        }
+
+        // Backup functions
+        function createBackup() {
+            alert('Creating system backup...');
+        }
+
+        function restoreBackup() {
+            alert('Restore functionality coming soon...');
+        }
+
+        // Maintenance functions
+        function runMaintenance(task) {
+            alert(`Running maintenance task: ${task}`);
+        }
+
+        // Report functions
+        function generateReport(reportType) {
+            alert(`Generating ${reportType} report...`);
+        }
+
+        // Initialize admin panel when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAdminContent();
+        });
+    </script>
+</body>
+</html> 
