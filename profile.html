@@ -18,7 +18,29 @@
                     </a>
                 </div>
                 <ul class="nav-links">
-                    <!-- Navigation will be dynamically loaded -->
+                    <li><a href="index.html" aria-label="Home"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" aria-label="Academics dropdown" aria-expanded="false">
+                            <i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
+                            <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
+                            <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
+                        </div>
+                    </li>
+                    <li><a href="attendance.html" aria-label="Attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
+                    <li class="user-menu">
+                        <a href="#" aria-label="User menu" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span class="user-name">Login</span> <i class="fas fa-caret-down"></i>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                            <a href="#" id="logoutBtn" style="display: none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </li>
                 </ul>
                 <div class="nav-toggle">
                     <span></span>
@@ -40,8 +62,8 @@
         <section class="profile-content">
             <div class="profile-grid">
                 <!-- Profile Overview -->
-                <div class="profile-card overview-card">
-                    <div class="profile-header">
+                <article class="profile-card overview-card">
+                    <header class="profile-header">
                         <div class="profile-avatar">
                             <i class="fas fa-user"></i>
                         </div>
@@ -53,30 +75,17 @@
                         <button onclick="editProfile()" class="btn-primary">
                             <i class="fas fa-edit"></i> Edit Profile
                         </button>
+                    </header>
+                    <div class="profile-stats" id="roleBasedStats">
+                        <!-- Stats will be loaded based on user role -->
                     </div>
-                    <div class="profile-stats">
-                        <div class="stat-item">
-                            <span class="stat-number" id="attendanceStat">85%</span>
-                            <span class="stat-label">Attendance</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" id="projectsStat">3</span>
-                            <span class="stat-label">Active Projects</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" id="coursesStat">6</span>
-                            <span class="stat-label">Courses</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number" id="gradeStat">A-</span>
-                            <span class="stat-label">Avg Grade</span>
-                        </div>
-                    </div>
-                </div>
+                </article>
 
                 <!-- Personal Information -->
-                <div class="profile-card personal-info-card">
-                    <h3><i class="fas fa-user-edit"></i> Personal Information</h3>
+                <article class="profile-card personal-info-card">
+                    <header>
+                        <h3><i class="fas fa-user-edit"></i> Personal Information</h3>
+                    </header>
                     <form id="personalInfoForm" class="profile-form">
                         <div class="form-group">
                             <label for="fullName">Full Name</label>
@@ -111,42 +120,18 @@
                             </button>
                         </div>
                     </form>
-                </div>
+                </article>
 
-                <!-- Academic Information -->
-                <div class="profile-card academic-info-card">
-                    <h3><i class="fas fa-graduation-cap"></i> Academic Information</h3>
-                    <div class="academic-details">
-                        <div class="academic-item">
-                            <span class="academic-label">Student ID</span>
-                            <span class="academic-value" id="studentId">STU001</span>
-                        </div>
-                        <div class="academic-item">
-                            <span class="academic-label">Program</span>
-                            <span class="academic-value">B.Tech in Computer Science</span>
-                        </div>
-                        <div class="academic-item">
-                            <span class="academic-label">Specialization</span>
-                            <span class="academic-value">Artificial Intelligence & Machine Learning</span>
-                        </div>
-                        <div class="academic-item">
-                            <span class="academic-label">Year of Study</span>
-                            <span class="academic-value">3rd Year</span>
-                        </div>
-                        <div class="academic-item">
-                            <span class="academic-label">CGPA</span>
-                            <span class="academic-value">8.5/10</span>
-                        </div>
-                        <div class="academic-item">
-                            <span class="academic-label">Advisor</span>
-                            <span class="academic-value">Dr. Meera Nair</span>
-                        </div>
-                    </div>
-                </div>
+                <!-- Role-Based Information Section -->
+                <article class="profile-card role-info-card" id="roleBasedInfo">
+                    <!-- Content will be loaded based on user role -->
+                </article>
 
                 <!-- Security Settings -->
-                <div class="profile-card security-card">
-                    <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                <article class="profile-card security-card">
+                    <header>
+                        <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                    </header>
                     <form id="securityForm" class="profile-form">
                         <div class="form-group">
                             <label for="currentPassword">Current Password</label>
@@ -189,11 +174,13 @@
                             </button>
                         </div>
                     </form>
-                </div>
+                </article>
 
                 <!-- Preferences -->
-                <div class="profile-card preferences-card">
-                    <h3><i class="fas fa-cog"></i> Preferences</h3>
+                <article class="profile-card preferences-card">
+                    <header>
+                        <h3><i class="fas fa-cog"></i> Preferences</h3>
+                    </header>
                     <form id="preferencesForm" class="profile-form">
                         <div class="preferences-section">
                             <h4><i class="fas fa-palette"></i> Display Preferences</h4>
@@ -224,35 +211,8 @@
                         </div>
                         <div class="preferences-section">
                             <h4><i class="fas fa-bell"></i> Notification Preferences</h4>
-                            <div class="notification-options">
-                                <div class="option-item">
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="assignmentNotifications" checked>
-                                        <span class="toggle-slider"></span>
-                                    </label>
-                                    <span>Assignment Due Dates</span>
-                                </div>
-                                <div class="option-item">
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="gradeNotifications" checked>
-                                        <span class="toggle-slider"></span>
-                                    </label>
-                                    <span>Grade Updates</span>
-                                </div>
-                                <div class="option-item">
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="announcementNotifications" checked>
-                                        <span class="toggle-slider"></span>
-                                    </label>
-                                    <span>Department Announcements</span>
-                                </div>
-                                <div class="option-item">
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="eventNotifications">
-                                        <span class="toggle-slider"></span>
-                                    </label>
-                                    <span>Event Reminders</span>
-                                </div>
+                            <div class="notification-options" id="roleBasedNotifications">
+                                <!-- Notifications will be loaded based on user role -->
                             </div>
                         </div>
                         <div class="form-actions">
@@ -261,50 +221,17 @@
                             </button>
                         </div>
                     </form>
-                </div>
+                </article>
 
                 <!-- Activity History -->
-                <div class="profile-card activity-card">
-                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
-                    <div class="activity-list">
-                        <div class="activity-item">
-                            <div class="activity-icon">
-                                <i class="fas fa-sign-in-alt"></i>
-                            </div>
-                            <div class="activity-content">
-                                <p>Logged in to the system</p>
-                                <span class="activity-time">2 hours ago</span>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon">
-                                <i class="fas fa-edit"></i>
-                            </div>
-                            <div class="activity-content">
-                                <p>Updated profile information</p>
-                                <span class="activity-time">1 day ago</span>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon">
-                                <i class="fas fa-key"></i>
-                            </div>
-                            <div class="activity-content">
-                                <p>Changed password</p>
-                                <span class="activity-time">3 days ago</span>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon">
-                                <i class="fas fa-download"></i>
-                            </div>
-                            <div class="activity-content">
-                                <p>Downloaded course materials</p>
-                                <span class="activity-time">1 week ago</span>
-                            </div>
-                        </div>
+                <article class="profile-card activity-card">
+                    <header>
+                        <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    </header>
+                    <div class="activity-list" id="roleBasedActivity">
+                        <!-- Activity will be loaded based on user role -->
                     </div>
-                </div>
+                </article>
             </div>
         </section>
     </main>
@@ -326,18 +253,18 @@
             </div>
             <div class="footer-section">
                 <h4><i class="fas fa-envelope"></i> Contact</h4>
-                <p>Email: aiml@college.edu</p>
-                <p>Phone: +91-98765-43210</p>
+                <p>Email: aiml@christuniversity.in</p>
+                <p>Phone: +91-804012 9100 / 9600</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 AIML & DS Department. All rights reserved.</p>
+            <p>&copy; 2025 AIML & DS Department, Christ (Deemed to be University). All rights reserved.</p>
         </div>
     </footer>
 
     <script src="js/main.js"></script>
     <script>
-        // Profile-specific functionality
+        // Profile-specific functionality with role-based content
         function loadProfileContent() {
             if (!isLoggedIn()) {
                 window.location.href = 'login.html';
@@ -346,7 +273,7 @@
 
             // Load user data
             loadUserData();
-            loadUserStats();
+            loadRoleBasedContent();
         }
 
         function loadUserData() {
@@ -357,24 +284,400 @@
             }
         }
 
-        function loadUserStats() {
-            // Load stats based on user role
-            if (userRole === ROLES.STUDENT) {
-                document.getElementById('attendanceStat').textContent = '85%';
-                document.getElementById('projectsStat').textContent = '3';
-                document.getElementById('coursesStat').textContent = '6';
-                document.getElementById('gradeStat').textContent = 'A-';
-            } else if (userRole === ROLES.FACULTY) {
-                document.getElementById('attendanceStat').textContent = '93%';
-                document.getElementById('projectsStat').textContent = '15';
-                document.getElementById('coursesStat').textContent = '4';
-                document.getElementById('gradeStat').textContent = 'B+';
-            } else if (userRole === ROLES.ADMIN) {
-                document.getElementById('attendanceStat').textContent = '89%';
-                document.getElementById('projectsStat').textContent = '25';
-                document.getElementById('coursesStat').textContent = '12';
-                document.getElementById('gradeStat').textContent = 'A-';
+        function loadRoleBasedContent() {
+            const statsContainer = document.getElementById('roleBasedStats');
+            const roleInfoCard = document.getElementById('roleBasedInfo');
+            const notificationsContainer = document.getElementById('roleBasedNotifications');
+            const activityContainer = document.getElementById('roleBasedActivity');
+
+            if (userRole === 'student') {
+                loadStudentContent(statsContainer, roleInfoCard, notificationsContainer, activityContainer);
+            } else if (userRole === 'faculty') {
+                loadFacultyContent(statsContainer, roleInfoCard, notificationsContainer, activityContainer);
+            } else if (userRole === 'admin') {
+                loadAdminContent(statsContainer, roleInfoCard, notificationsContainer, activityContainer);
             }
+        }
+
+        function loadStudentContent(statsContainer, roleInfoCard, notificationsContainer, activityContainer) {
+            // Student Stats
+            statsContainer.innerHTML = `
+                <div class="stat-item">
+                    <span class="stat-number">85%</span>
+                    <span class="stat-label">Attendance</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Active Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Courses</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8.5</span>
+                    <span class="stat-label">CGPA</span>
+                </div>
+            `;
+
+            // Student Academic Information
+            roleInfoCard.innerHTML = `
+                <header>
+                    <h3><i class="fas fa-graduation-cap"></i> Academic Information</h3>
+                </header>
+                <div class="academic-details">
+                    <div class="academic-item">
+                        <span class="academic-label">Student ID</span>
+                        <span class="academic-value">STU001</span>
+                    </div>
+                    <div class="academic-item">
+                        <span class="academic-label">Program</span>
+                        <span class="academic-value">B.Tech in AIML</span>
+                    </div>
+                    <div class="academic-item">
+                        <span class="academic-label">Year of Study</span>
+                        <span class="academic-value">3rd Year</span>
+                    </div>
+                    <div class="academic-item">
+                        <span class="academic-label">CGPA</span>
+                        <span class="academic-value">8.5/10</span>
+                    </div>
+                    <div class="academic-item">
+                        <span class="academic-label">Advisor</span>
+                        <span class="academic-value">Dr. Meera Nair</span>
+                    </div>
+                    <div class="academic-item">
+                        <span class="academic-label">Batch</span>
+                        <span class="academic-value">2024</span>
+                    </div>
+                </div>
+            `;
+
+            // Student Notifications
+            notificationsContainer.innerHTML = `
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="assignmentNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Assignment Due Dates</span>
+                </div>
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="gradeNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Grade Updates</span>
+                </div>
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="attendanceNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Attendance Alerts</span>
+                </div>
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="eventNotifications">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Event Reminders</span>
+                </div>
+            `;
+
+            // Student Activity
+            activityContainer.innerHTML = `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Logged in to the system</p>
+                        <span class="activity-time">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Marked attendance for AI Fundamentals</p>
+                        <span class="activity-time">1 day ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Submitted Machine Learning assignment</p>
+                        <span class="activity-time">3 days ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Downloaded course materials</p>
+                        <span class="activity-time">1 week ago</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadFacultyContent(statsContainer, roleInfoCard, notificationsContainer, activityContainer) {
+            // Faculty Stats
+            statsContainer.innerHTML = `
+                <div class="stat-item">
+                    <span class="stat-number">93%</span>
+                    <span class="stat-label">Attendance Rate</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15</span>
+                    <span class="stat-label">Active Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Courses Taught</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Publications</span>
+                </div>
+            `;
+
+            // Faculty Information
+            roleInfoCard.innerHTML = `
+                <header>
+                    <h3><i class="fas fa-chalkboard-teacher"></i> Faculty Information</h3>
+                </header>
+                <div class="faculty-details">
+                    <div class="faculty-item">
+                        <span class="faculty-label">Faculty ID</span>
+                        <span class="faculty-value">FAC001</span>
+                    </div>
+                    <div class="faculty-item">
+                        <span class="faculty-label">Designation</span>
+                        <span class="faculty-value">Assistant Professor</span>
+                    </div>
+                    <div class="faculty-item">
+                        <span class="faculty-label">Department</span>
+                        <span class="faculty-value">AI ML & Data Science</span>
+                    </div>
+                    <div class="faculty-item">
+                        <span class="faculty-label">Specialization</span>
+                        <span class="faculty-value">Machine Learning, Deep Learning</span>
+                    </div>
+                    <div class="faculty-item">
+                        <span class="faculty-label">Experience</span>
+                        <span class="faculty-value">8 years</span>
+                    </div>
+                    <div class="faculty-item">
+                        <span class="faculty-label">Office</span>
+                        <span class="faculty-value">Room 205, Block A</span>
+                    </div>
+                </div>
+            `;
+
+            // Faculty Notifications
+            notificationsContainer.innerHTML = `
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="attendanceNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Attendance Alerts</span>
+                </div>
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="assignmentNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Assignment Submissions</span>
+                </div>
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="meetingNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Meeting Reminders</span>
+                </div>
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="researchNotifications">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Research Updates</span>
+                </div>
+            `;
+
+            // Faculty Activity
+            activityContainer.innerHTML = `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Logged in to the system</p>
+                        <span class="activity-time">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Marked attendance for 45 students</p>
+                        <span class="activity-time">1 day ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Graded Machine Learning assignments</p>
+                        <span class="activity-time">3 days ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Updated research publication</p>
+                        <span class="activity-time">1 week ago</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadAdminContent(statsContainer, roleInfoCard, notificationsContainer, activityContainer) {
+            // Admin Stats
+            statsContainer.innerHTML = `
+                <div class="stat-item">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Total Students</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">Faculty Members</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Active Courses</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">System Uptime</span>
+                </div>
+            `;
+
+            // Admin Information
+            roleInfoCard.innerHTML = `
+                <header>
+                    <h3><i class="fas fa-user-shield"></i> Administrative Information</h3>
+                </header>
+                <div class="admin-details">
+                    <div class="admin-item">
+                        <span class="admin-label">Admin ID</span>
+                        <span class="admin-value">ADM001</span>
+                    </div>
+                    <div class="admin-item">
+                        <span class="admin-label">Role</span>
+                        <span class="admin-value">System Administrator</span>
+                    </div>
+                    <div class="admin-item">
+                        <span class="admin-label">Department</span>
+                        <span class="admin-value">AI ML & Data Science</span>
+                    </div>
+                    <div class="admin-item">
+                        <span class="admin-label">Access Level</span>
+                        <span class="admin-value">Full System Access</span>
+                    </div>
+                    <div class="admin-item">
+                        <span class="admin-label">Last Login</span>
+                        <span class="admin-value">Today, 10:30 AM</span>
+                    </div>
+                    <div class="admin-item">
+                        <span class="admin-label">Office</span>
+                        <span class="admin-value">Admin Block, Room 101</span>
+                    </div>
+                </div>
+            `;
+
+            // Admin Notifications
+            notificationsContainer.innerHTML = `
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="systemNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>System Alerts</span>
+                </div>
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="userNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>User Management</span>
+                </div>
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="securityNotifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Security Alerts</span>
+                </div>
+                <div class="option-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="backupNotifications">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Backup Reminders</span>
+                </div>
+            `;
+
+            // Admin Activity
+            activityContainer.innerHTML = `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Logged in to the system</p>
+                        <span class="activity-time">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Added new faculty member</p>
+                        <span class="activity-time">1 day ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Performed system backup</p>
+                        <span class="activity-time">3 days ago</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>Updated security settings</p>
+                        <span class="activity-time">1 week ago</span>
+                    </div>
+                </div>
+            `;
         }
 
         function editProfile() {

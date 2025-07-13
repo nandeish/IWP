@@ -31,7 +31,16 @@
                     </li>
                     <li><a href="attendance.html" aria-label="Attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
                     <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
-                    <li><a href="login.html" aria-label="Login"><i class="fas fa-user"></i> Login</a></li>
+                    <li class="user-menu">
+                        <a href="#" aria-label="User menu" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span class="user-name">Login</span> <i class="fas fa-caret-down"></i>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            <a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                            <a href="#" id="logoutBtn" style="display: none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </li>
                 </ul>
                 <div class="nav-toggle">
                     <span></span>
@@ -44,7 +53,7 @@
 
     <main>
         <section class="hero-content">
-            <h1><i class="fas fa-address-book"></i> Faculty & Student Directory</h1>
+            <h1><i class="fas fa-address-book"></i> Department Directory</h1>
             <p>Find contact information for faculty members and students in the AIML & DS Department.</p>
         </section>
 
@@ -52,13 +61,13 @@
             <div class="search-section">
                 <div class="search-container">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" placeholder="Search for names, roles, or departments..." onkeyup="searchDirectory()">
+                    <input type="text" id="searchInput" placeholder="Search faculty names, designations, or departments..." onkeyup="searchDirectory()">
                 </div>
             </div>
 
             <div class="directory-section">
                 <h2><i class="fas fa-users"></i> Faculty Directory</h2>
-                <div class="directory-table">
+                <div class="faculty-list">
                     <table id="facultyTable">
                         <thead>
                             <tr>
@@ -66,49 +75,283 @@
                                 <th>Designation</th>
                                 <th>Department</th>
                                 <th>Email</th>
-                                <th>Phone</th>
-                                <th>Office</th>
+                                <th>Location</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Dr. Meera Nair</td>
-                                <td>Professor & Head</td>
+                                <td>Dr ALPHA VIJAYAN</td>
+                                <td>Faculty Member</td>
                                 <td>AIML & DS</td>
-                                <td>meera.nair@college.edu</td>
-                                <td>+91-98765-43210</td>
-                                <td>Block A, Room 201</td>
+                                <td><a href="#" aria-label="Email Dr ALPHA VIJAYAN"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
                             </tr>
                             <tr>
-                                <td>Rahul S</td>
-                                <td>Assistant Professor</td>
+                                <td>Dr AMBILY BALARAM</td>
+                                <td>Faculty Member</td>
                                 <td>AIML & DS</td>
-                                <td>rahul.s@college.edu</td>
-                                <td>+91-98765-43211</td>
-                                <td>Block A, Room 202</td>
+                                <td><a href="#" aria-label="Email Dr AMBILY BALARAM"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
                             </tr>
                             <tr>
-                                <td>Dr. Priya Sharma</td>
-                                <td>Associate Professor</td>
+                                <td>AMOS BORTIEW</td>
+                                <td>Faculty Member</td>
                                 <td>AIML & DS</td>
-                                <td>priya.sharma@college.edu</td>
-                                <td>+91-98765-43212</td>
-                                <td>Block A, Room 203</td>
+                                <td><a href="#" aria-label="Email AMOS BORTIEW"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
                             </tr>
                             <tr>
-                                <td>Prof. Amit Kumar</td>
-                                <td>Assistant Professor</td>
+                                <td>Dr ANCY NIDHIN P R</td>
+                                <td>Faculty Member</td>
                                 <td>AIML & DS</td>
-                                <td>amit.kumar@college.edu</td>
-                                <td>+91-98765-43213</td>
-                                <td>Block A, Room 204</td>
+                                <td><a href="#" aria-label="Email Dr ANCY NIDHIN P R"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>ARUL V</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email ARUL V"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr ARUNA S K</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr ARUNA S K"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>ATHULYA S</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email ATHULYA S"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr BABU KUMAR S</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr BABU KUMAR S"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr BIJEESH T V</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr BIJEESH T V"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>CHAITRA P C</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email CHAITRA P C"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>CYNTHIA C</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email CYNTHIA C"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr DEBARKA MUKHOPADHYAY</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr DEBARKA MUKHOPADHYAY"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr DIVYA VETRIVEERAN</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr DIVYA VETRIVEERAN"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr GNANA PRAKASI O S</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr GNANA PRAKASI O S"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr JANANI V S</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr JANANI V S"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr JENO LOVESUM S P</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr JENO LOVESUM S P"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr KUKATLAPALLI PRADEEP KUMAR</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr KUKATLAPALLI PRADEEP KUMAR"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr MANIKANDAKUMAR M</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr MANIKANDAKUMAR M"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr MANJUNATHA SWAMY C</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr MANJUNATHA SWAMY C"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr MARY ANITA E A</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr MARY ANITA E A"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr MARY JASMINE E</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr MARY JASMINE E"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr MAUSUMI GOSWAMI</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr MAUSUMI GOSWAMI"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr MELBIN J REENA</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr MELBIN J REENA"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr MICHAEL MOSES T</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr MICHAEL MOSES T"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr NEETHU P S</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr NEETHU P S"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr POONGODI C</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr POONGODI C"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr RAGHAVENDRA S</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr RAGHAVENDRA S"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr RAJKUMAR RAJAVEL</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr RAJKUMAR RAJAVEL"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr REKHA V</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr REKHA V"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr SAGAYA ARULMARY SOLOMON AROCKIA DOSS</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr SAGAYA ARULMARY SOLOMON AROCKIA DOSS"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr SANDEEP KUMAR</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr SANDEEP KUMAR"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>SANTHRUPTH B C</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email SANTHRUPTH B C"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr SHIJU GEORGE</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr SHIJU GEORGE"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr SUJATHA A K</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr SUJATHA A K"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>SWATI RAJ</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email SWATI RAJ"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>VIGNESHWARAN T</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email VIGNESHWARAN T"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr VINODHA D</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr VINODHA D"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
+                            </tr>
+                            <tr>
+                                <td>Dr XAVIER C</td>
+                                <td>Faculty Member</td>
+                                <td>AIML & DS</td>
+                                <td><a href="#" aria-label="Email Dr XAVIER C"><i class="fas fa-envelope"></i></a></td>
+                                <td><i class="fas fa-map-marker-alt"></i> Bangalore</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <div class="directory-section">
+            <!-- Student Directory - Only visible to Faculty and Admin -->
+            <div id="studentDirectorySection" class="directory-section" style="display: none;">
                 <h2><i class="fas fa-user-graduate"></i> Student Directory</h2>
                 <div class="directory-table">
                     <table id="studentTable">
@@ -159,6 +402,17 @@
                     </table>
                 </div>
             </div>
+
+            <!-- Access Denied Message for Students -->
+            <div id="accessDeniedSection" class="directory-section" style="display: none;">
+                <div class="access-denied-message">
+                    <i class="fas fa-lock fa-3x"></i>
+                    <h3>Student Directory Access Restricted</h3>
+                    <p>Student directory is only accessible to faculty and administrative staff.</p>
+                    <p>You can still view the faculty directory above.</p>
+                    <p>Please contact your department administrator if you need access to student information.</p>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -190,6 +444,51 @@
 
     <script src="js/main.js"></script>
     <script>
+        // User authentication and role-based access control
+        document.addEventListener('DOMContentLoaded', function() {
+            const userMenu = document.querySelector('.user-menu');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userName = document.querySelector('.user-name');
+            const studentDirectorySection = document.getElementById('studentDirectorySection');
+            const accessDeniedSection = document.getElementById('accessDeniedSection');
+            
+            // Check if user is logged in and get role
+            const savedUser = localStorage.getItem('currentUser');
+            const savedRole = localStorage.getItem('userRole');
+            
+            if (savedUser && savedRole) {
+                const currentUser = JSON.parse(savedUser);
+                userName.textContent = currentUser.name || 'User';
+                logoutBtn.style.display = 'block';
+                
+                // Show/hide student directory based on role
+                if (savedRole === 'faculty' || savedRole === 'admin') {
+                    studentDirectorySection.style.display = 'block';
+                    accessDeniedSection.style.display = 'none';
+                } else if (savedRole === 'student') {
+                    // Students can see faculty directory but not student directory
+                    studentDirectorySection.style.display = 'none';
+                    accessDeniedSection.style.display = 'block';
+                } else {
+                    // Not logged in or other roles
+                    studentDirectorySection.style.display = 'none';
+                    accessDeniedSection.style.display = 'block';
+                }
+            } else {
+                // Not logged in - show access denied
+                studentDirectorySection.style.display = 'none';
+                accessDeniedSection.style.display = 'block';
+            }
+            
+            // Logout functionality
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('userRole');
+                window.location.href = 'index.html';
+            });
+        });
+
         function searchDirectory() {
             const input = document.getElementById('searchInput');
             const filter = input.value.toLowerCase();
@@ -214,7 +513,8 @@
                 row.style.display = found ? '' : 'none';
             }
             
-            // Search in student table
+            // Search in student table (only if visible)
+            if (studentTable) {
             const studentRows = studentTable.getElementsByTagName('tr');
             for (let i = 1; i < studentRows.length; i++) {
                 const row = studentRows[i];
@@ -230,6 +530,7 @@
                 }
                 
                 row.style.display = found ? '' : 'none';
+                }
             }
         }
     </script>

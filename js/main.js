@@ -14,15 +14,15 @@ const ROLES = {
 
 const PERMISSIONS = {
   [ROLES.GUEST]: ['view_home', 'view_academics', 'view_labs'],
-  [ROLES.STUDENT]: ['view_home', 'view_academics', 'view_labs', 'mark_attendance', 'view_projects', 'view_directory', 'view_grades'],
-  [ROLES.FACULTY]: ['view_home', 'view_academics', 'view_labs', 'manage_attendance', 'manage_projects', 'view_directory', 'manage_grades', 'view_analytics'],
-  [ROLES.ADMIN]: ['view_home', 'view_academics', 'view_labs', 'manage_attendance', 'manage_projects', 'view_directory', 'manage_grades', 'view_analytics', 'manage_users', 'manage_system']
+  [ROLES.STUDENT]: ['view_home', 'view_academics', 'view_labs', 'mark_attendance', 'view_projects', 'view_faculty_directory', 'view_grades'],
+  [ROLES.FACULTY]: ['view_home', 'view_academics', 'view_labs', 'manage_attendance', 'manage_projects', 'view_faculty_directory', 'view_student_directory', 'manage_grades', 'view_analytics'],
+  [ROLES.ADMIN]: ['view_home', 'view_academics', 'view_labs', 'manage_attendance', 'manage_projects', 'view_faculty_directory', 'view_student_directory', 'manage_grades', 'view_analytics', 'manage_users', 'manage_system']
 };
 
 // Sample user database (in real app, this would be server-side)
 const USERS = {
   'student@college.edu': { password: 'student123', role: ROLES.STUDENT, name: 'Aakash Kumar', id: 'STU001' },
-  'faculty@college.edu': { password: 'faculty123', role: ROLES.FACULTY, name: 'Dr. Meera Nair', id: 'FAC001' },
+  'faculty@college.edu': { password: 'faculty123', role: ROLES.FACULTY, name: 'Dr. Faculty Member', id: 'FAC001' },
   'admin@college.edu': { password: 'admin123', role: ROLES.ADMIN, name: 'Admin User', id: 'ADM001' }
 };
 
@@ -80,6 +80,13 @@ function initializeSession() {
     userRole = savedRole;
     updateNavigation();
     loadRoleBasedContent();
+  } else {
+    // Clear any existing session data
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('userRole');
+    currentUser = null;
+    userRole = null;
+    updateNavigation();
   }
 }
 
@@ -117,7 +124,7 @@ function updateNavigation() {
     `;
   }
 
-  if (hasPermission('view_directory')) {
+  if (hasPermission('view_faculty_directory') || hasPermission('view_student_directory')) {
     navLinks.innerHTML += `
       <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
     `;
