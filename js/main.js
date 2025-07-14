@@ -462,16 +462,18 @@ function initializeDropdowns() {
     dropdownToggle.addEventListener('click', (e) => {
       e.preventDefault();
       const isOpen = dropdownContent.style.display === 'block';
-      
-      // Close all other dropdowns
-      document.querySelectorAll('.dropdown-content').forEach(content => {
-        content.style.display = 'none';
-        content.style.opacity = '0';
-        content.style.transform = 'translateY(-10px)';
-      });
-      
       // Toggle current dropdown
-      if (!isOpen) {
+      if (isOpen) {
+        dropdownContent.style.display = 'none';
+        dropdownContent.style.opacity = '0';
+        dropdownContent.style.transform = 'translateY(-10px)';
+      } else {
+        // Close all other dropdowns
+        document.querySelectorAll('.dropdown-content').forEach(content => {
+          content.style.display = 'none';
+          content.style.opacity = '0';
+          content.style.transform = 'translateY(-10px)';
+        });
         dropdownContent.style.display = 'block';
         setTimeout(() => {
           dropdownContent.style.opacity = '1';
