@@ -265,45 +265,88 @@ function searchDirectory() {
 
 // Carousel with enhanced animations
 let slideIndex = 0;
-const showSlides = () => {
+let lastSlideIndex = 0;
+function showSlides(direction = 1, manual = false) {
   const slides = document.getElementsByClassName("slides");
   const dots = document.getElementsByClassName("dot");
-  if (slides.length === 0 || dots.length === 0) return;
-  
+  console.log('[Carousel Debug] showSlides called. slides:', slides.length, 'dots:', dots.length, 'slideIndex:', slideIndex, 'manual:', manual);
+  if (slides.length === 0 || dots.length === 0) {
+    console.warn('[Carousel Debug] No slides or dots found!');
+    const carouselSection = document.querySelector('.carousel-section');
+    if (carouselSection && !document.getElementById('carousel-debug-msg')) {
+      const msg = document.createElement('div');
+      msg.id = 'carousel-debug-msg';
+      msg.style.color = 'red';
+      msg.style.background = 'white';
+      msg.style.padding = '10px';
+      msg.style.textAlign = 'center';
+      msg.textContent = 'Carousel Debug: No slides or dots found!';
+      carouselSection.appendChild(msg);
+    }
+    return;
+  }
+
+  // Remove all classes and hide all slides
   for (let i = 0; i < slides.length; i++) {
+    slides[i].classList.remove("active", "slide-left", "slide-right");
     slides[i].style.display = "none";
-    slides[i].style.opacity = "0";
-    slides[i].style.transform = "scale(0.95)";
     if (dots[i]) dots[i].classList.remove("active");
+    console.log(`[Carousel Debug] Hiding slide #${i}`);
   }
-  
-  slideIndex++;
-  if (slideIndex > slides.length) {slideIndex = 1}
-  
-  const currentSlide = slides[slideIndex-1];
-  const currentDot = dots[slideIndex-1];
-  
-  if (currentSlide) {
-    currentSlide.style.display = "block";
-    // Smooth fade in animation
-    setTimeout(() => {
-      currentSlide.style.transition = "opacity 0.8s ease, transform 0.8s ease";
-      currentSlide.style.opacity = "1";
-      currentSlide.style.transform = "scale(1)";
-    }, 50);
+
+  if (manual) {
+    lastSlideIndex = slideIndex;
+  } else {
+    lastSlideIndex = slideIndex;
+    slideIndex += direction;
+    if (slideIndex >= slides.length) slideIndex = 0;
+    if (slideIndex < 0) slideIndex = slides.length - 1;
   }
-  
-  if (currentDot) {
-    currentDot.classList.add("active");
-    // Add pulse animation to active dot
-    currentDot.style.animation = "pulse 0.6s ease-in-out";
-    setTimeout(() => {
-      currentDot.style.animation = "";
-    }, 600);
+
+  // Set outgoing slide direction (only if not first load)
+  if (typeof lastSlideIndex === 'number' && lastSlideIndex !== slideIndex && !manual) {
+    slides[lastSlideIndex].style.display = "block";
+    slides[lastSlideIndex].classList.add(direction > 0 ? "slide-left" : "slide-right");
+    console.log(`[Carousel Debug] Outgoing slide #${lastSlideIndex} set to ${direction > 0 ? 'slide-left' : 'slide-right'}`);
   }
-  
-  setTimeout(showSlides, 5000); 
-};
+
+  // Set incoming slide
+  slides[slideIndex].style.display = "block";
+  slides[slideIndex].classList.add("active");
+  if (dots[slideIndex]) dots[slideIndex].classList.add("active");
+  console.log(`[Carousel Debug] Showing slide #${slideIndex}`);
+
+  // Log classes for all slides
+  for (let i = 0; i < slides.length; i++) {
+    console.log(`[Carousel Debug] Slide #${i} classes:`, slides[i].className, 'display:', slides[i].style.display);
+  }
+
+  if (!manual) setTimeout(() => showSlides(1), 5000);
+}
+
+// Add event listeners for manual navigation (optional)
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('[Carousel Debug] DOMContentLoaded fired');
+  const dots = document.getElementsByClassName("dot");
+  const slides = document.getElementsByClassName("slides");
+  console.log('[Carousel Debug] Found', slides.length, 'slides and', dots.length, 'dots on DOMContentLoaded');
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].addEventListener('click', function() {
+      // Remove all classes
+      const slides = document.getElementsByClassName("slides");
+      for (let j = 0; j < slides.length; j++) {
+        slides[j].classList.remove("active", "slide-left", "slide-right");
+        slides[j].style.display = "none";
+        if (dots[j]) dots[j].classList.remove("active");
+      }
+      slides[i].style.display = "block";
+      slides[i].classList.add("active");
+      dots[i].classList.add("active");
+      slideIndex = i;
+      lastSlideIndex = i;
+    });
+  }
+});
 
 // Add pulse animation for dots
 const style = document.createElement('style');
@@ -447,65 +490,62 @@ document.head.appendChild(style);
 
 // Initialize carousel if it exists
 if (document.getElementsByClassName("carousel").length > 0) {
-  showSlides();
+  slideIndex = 0;
+  showSlides(0); // Show the first slide
+  // Add event listeners for manual navigation
+  const dots = document.getElementsByClassName("dot");
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].addEventListener('click', function() {
+      slideIndex = i;
+      showSlides(0, true);
+    });
+  }
 }
 
-// Enhanced dropdown functionality
+/** Dropdowns: open on hover (desktop) and toggle on click (mobile/touch) **/
 function initializeDropdowns() {
   const dropdowns = document.querySelectorAll('.dropdown');
-  
+
   dropdowns.forEach(dropdown => {
     const dropdownContent = dropdown.querySelector('.dropdown-content');
     const dropdownToggle = dropdown.querySelector('a');
-    
-    // Handle click events for mobile
+
+    // Remove any inline styles/classes
+    dropdownContent.classList.remove('open');
+    dropdownContent.style.display = '';
+    dropdownContent.style.opacity = '';
+    dropdownContent.style.transform = '';
+
+    // Desktop: open on hover (handled by CSS)
+    // Mobile: toggle on click
     dropdownToggle.addEventListener('click', (e) => {
-      e.preventDefault();
-      const isOpen = dropdownContent.style.display === 'block';
-      // Toggle current dropdown
-      if (isOpen) {
-        dropdownContent.style.display = 'none';
-        dropdownContent.style.opacity = '0';
-        dropdownContent.style.transform = 'translateY(-10px)';
-      } else {
+      // Only toggle on touch devices or small screens
+      if (window.innerWidth <= 900 || 'ontouchstart' in window) {
+        e.preventDefault();
+        const isOpen = dropdownContent.classList.contains('open');
         // Close all other dropdowns
-        document.querySelectorAll('.dropdown-content').forEach(content => {
-          content.style.display = 'none';
-          content.style.opacity = '0';
-          content.style.transform = 'translateY(-10px)';
+        document.querySelectorAll('.dropdown-content.open').forEach(content => {
+          content.classList.remove('open');
         });
-        dropdownContent.style.display = 'block';
-        setTimeout(() => {
-          dropdownContent.style.opacity = '1';
-          dropdownContent.style.transform = 'translateY(0)';
-        }, 10);
+        if (!isOpen) {
+          dropdownContent.classList.add('open');
+        }
       }
     });
-    
-    // Handle keyboard navigation
+
+    // Keyboard navigation
     dropdownToggle.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         dropdownToggle.click();
       }
     });
-    
-    // Close dropdown when clicking outside
+
+    // Close dropdown when clicking outside (mobile only)
     document.addEventListener('click', (e) => {
-      if (!dropdown.contains(e.target)) {
-        dropdownContent.style.display = 'none';
-        dropdownContent.style.opacity = '0';
-        dropdownContent.style.transform = 'translateY(-10px)';
+      if (!dropdown.contains(e.target) && window.innerWidth <= 900) {
+        dropdownContent.classList.remove('open');
       }
-    });
-    
-    // Handle dropdown item clicks
-    const dropdownItems = dropdownContent.querySelectorAll('a');
-    dropdownItems.forEach(item => {
-      item.addEventListener('click', () => {
-        // Allow the link to work normally
-        // The dropdown will close naturally when navigating
-      });
     });
   });
 }
@@ -784,6 +824,19 @@ document.addEventListener('DOMContentLoaded', function() {
   addFloatingActionButton();
   addKeyboardNavigation();
   addLoadingScreen();
+  // Initialize carousel if present
+  if (document.querySelector('.carousel-section')) {
+    slideIndex = 0;
+    showSlides(0); // Show the first slide
+    // Add event listeners for manual navigation
+    const dots = document.getElementsByClassName("dot");
+    for (let i = 0; i < dots.length; i++) {
+      dots[i].addEventListener('click', function() {
+        slideIndex = i;
+        showSlides(0, true);
+      });
+    }
+  }
 });
 
 // Add smooth transitions for all interactive elements

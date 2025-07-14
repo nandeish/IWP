@@ -58,11 +58,20 @@
                 <p>Manage your personal information and preferences.</p>
             </div>
         </section>
-
-        <section class="profile-content">
-            <div class="profile-grid">
+        <div class="profile-panel-layout">
+            <aside class="profile-sidebar">
+                <ul class="profile-menu">
+                    <li class="profile-menu-item active" data-target="overview-card"><i class="fas fa-user"></i> Profile</li>
+                    <li class="profile-menu-item" data-target="preferences-card"><i class="fas fa-cog"></i> Settings</li>
+                    <li class="profile-menu-item" data-target="security-card"><i class="fas fa-shield-alt"></i> Security</li>
+                    <li class="profile-menu-item" data-target="logout"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                </ul>
+            </aside>
+            <section class="profile-panel-content">
+                <section class="profile-content">
+                    <div class="profile-grid">
                 <!-- Profile Overview -->
-                <article class="profile-card overview-card">
+                <article class="profile-card overview-card" data-card="overview-card">
                     <header class="profile-header">
                         <div class="profile-avatar">
                             <i class="fas fa-user"></i>
@@ -82,7 +91,7 @@
                 </article>
 
                 <!-- Personal Information -->
-                <article class="profile-card personal-info-card">
+                <article class="profile-card personal-info-card" data-card="personal-info-card">
                     <header>
                         <h3><i class="fas fa-user-edit"></i> Personal Information</h3>
                     </header>
@@ -123,12 +132,12 @@
                 </article>
 
                 <!-- Role-Based Information Section -->
-                <article class="profile-card role-info-card" id="roleBasedInfo">
+                <article class="profile-card role-info-card" id="roleBasedInfo" data-card="role-info-card">
                     <!-- Content will be loaded based on user role -->
                 </article>
 
                 <!-- Security Settings -->
-                <article class="profile-card security-card">
+                <article class="profile-card security-card" data-card="security-card">
                     <header>
                         <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
                     </header>
@@ -177,7 +186,7 @@
                 </article>
 
                 <!-- Preferences -->
-                <article class="profile-card preferences-card">
+                <article class="profile-card preferences-card" data-card="preferences-card">
                     <header>
                         <h3><i class="fas fa-cog"></i> Preferences</h3>
                     </header>
@@ -224,7 +233,7 @@
                 </article>
 
                 <!-- Activity History -->
-                <article class="profile-card activity-card">
+                <article class="profile-card activity-card" data-card="activity-card">
                     <header>
                         <h3><i class="fas fa-history"></i> Recent Activity</h3>
                     </header>
@@ -234,6 +243,8 @@
                 </article>
             </div>
         </section>
+            </section>
+        </div>
     </main>
 
     <footer>
@@ -723,6 +734,38 @@
         document.addEventListener('DOMContentLoaded', function() {
             loadProfileContent();
         });
+    </script>
+    <script>
+    // Profile menu switching logic
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuItems = document.querySelectorAll('.profile-menu-item');
+        const cards = document.querySelectorAll('.profile-card');
+        // Show only the card matching the active menu item on load
+        function showCard(target) {
+            cards.forEach(card => {
+                if(card.dataset.card === target) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        // On page load, show the card for the active menu
+        const activeMenu = document.querySelector('.profile-menu-item.active');
+        if(activeMenu) showCard(activeMenu.dataset.target);
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const target = this.dataset.target;
+                if(target === 'logout') {
+                    alert('Logging out... (implement actual logout logic)');
+                    return;
+                }
+                showCard(target);
+            });
+        });
+    });
     </script>
 </body>
 </html> 
