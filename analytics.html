@@ -37,10 +37,19 @@
             </div>
         </section>
 
-        <section class="analytics-content">
-            <div class="analytics-grid">
-                <!-- Key Metrics -->
-                <div class="analytics-card metrics-card">
+        <div class="analytics-panel-layout">
+            <aside class="analytics-sidebar">
+                <ul class="analytics-menu">
+                    <li class="analytics-menu-item active" data-target="metrics-card"><i class="fas fa-tachometer-alt"></i> Key Metrics</li>
+                    <li class="analytics-menu-item" data-target="attendance-card"><i class="fas fa-clipboard-check"></i> Attendance</li>
+                    <li class="analytics-menu-item" data-target="performance-card"><i class="fas fa-chart-line"></i> Performance</li>
+                    <li class="analytics-menu-item" data-target="course-card"><i class="fas fa-book"></i> Courses</li>
+                    <li class="analytics-menu-item" data-target="project-card"><i class="fas fa-project-diagram"></i> Projects</li>
+                    <li class="analytics-menu-item" data-target="faculty-card"><i class="fas fa-chalkboard-teacher"></i> Faculty</li>
+                </ul>
+            </aside>
+            <section class="analytics-panel-content">
+                <div class="analytics-card metrics-card" id="metrics-card">
                     <h3><i class="fas fa-tachometer-alt"></i> Key Metrics</h3>
                     <div class="metrics-grid">
                         <div class="metric-item">
@@ -81,9 +90,7 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Attendance Overview -->
-                <div class="analytics-card attendance-card">
+                <div class="analytics-card attendance-card" id="attendance-card" style="display:none;">
                     <h3><i class="fas fa-clipboard-check"></i> Attendance Overview</h3>
                     <div class="attendance-stats">
                         <div class="attendance-chart">
@@ -106,9 +113,7 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Performance Trends -->
-                <div class="analytics-card performance-card">
+                <div class="analytics-card performance-card" id="performance-card" style="display:none;">
                     <h3><i class="fas fa-chart-line"></i> Performance Trends</h3>
                     <div class="performance-chart">
                         <div class="chart-line">
@@ -127,9 +132,7 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Course Analytics -->
-                <div class="analytics-card course-card">
+                <div class="analytics-card course-card" id="course-card" style="display:none;">
                     <h3><i class="fas fa-book"></i> Course Analytics</h3>
                     <div class="course-stats">
                         <div class="course-item">
@@ -174,9 +177,7 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Project Statistics -->
-                <div class="analytics-card project-card">
+                <div class="analytics-card project-card" id="project-card" style="display:none;">
                     <h3><i class="fas fa-project-diagram"></i> Project Statistics</h3>
                     <div class="project-stats">
                         <div class="project-category">
@@ -223,9 +224,7 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Faculty Performance -->
-                <div class="analytics-card faculty-card">
+                <div class="analytics-card faculty-card" id="faculty-card" style="display:none;">
                     <h3><i class="fas fa-chalkboard-teacher"></i> Faculty Performance</h3>
                     <div class="faculty-stats">
                         <div class="faculty-item">
@@ -270,8 +269,9 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
+
     </main>
 
     <footer>
@@ -324,6 +324,18 @@
         document.addEventListener('DOMContentLoaded', function() {
             loadAnalyticsContent();
         });
+
+    // Sidebar menu logic for analytics
+    document.querySelectorAll('.analytics-menu-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.analytics-menu-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.getAttribute('data-target');
+            document.querySelectorAll('.analytics-panel-content .analytics-card').forEach(card => {
+                card.style.display = (card.id === target) ? '' : 'none';
+            });
+        });
+    });
     </script>
 </body>
 </html> 

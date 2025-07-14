@@ -18,20 +18,7 @@
                     </a>
                 </div>
                 <ul class="nav-links">
-                    <li><a href="index.html" aria-label="Home"><i class="fas fa-home"></i> Home</a></li>
-                    <li class="dropdown">
-                        <a href="#" aria-label="Academics dropdown" aria-expanded="false">
-                            <i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i>
-                        </a>
-                        <div class="dropdown-content">
-                            <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
-                            <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
-                            <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
-                        </div>
-                    </li>
-                    <li><a href="attendance.html" aria-label="Attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
-                    <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
-                    <li><a href="login.html" aria-label="Login"><i class="fas fa-user"></i> Login</a></li>
+                    <!-- Navigation will be dynamically updated by main.js -->
                 </ul>
                 <div class="nav-toggle">
                     <span></span>
@@ -43,113 +30,127 @@
     </header>
 
     <main>
-        <section class="hero-content">
-            <h1><i class="fas fa-project-diagram"></i> Student Projects</h1>
-            <p>Explore innovative projects developed by our students in AI, Machine Learning, and Data Science.</p>
-        </section>
-
-        <section class="projects-content">
-            <div class="projects-section">
-                <h2><i class="fas fa-rocket"></i> Ongoing Projects</h2>
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>AI-Powered Campus Chatbot</h3>
-                            <span class="status in-progress">In Progress</span>
-                        </div>
-                        <p><strong>Team Lead:</strong> Deepak R</p>
-                        <p><strong>Team Members:</strong> 4 students</p>
-                        <p><strong>Description:</strong> An intelligent chatbot to assist students with campus-related queries, course information, and administrative processes.</p>
-                        <div class="project-progress">
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 75%"></div>
-                            </div>
-                            <span>75% Complete</span>
-                        </div>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">NLP</span>
-                            <span class="tech-tag">TensorFlow</span>
-                        </div>
+        <!-- Student View -->
+        <div id="student-view" style="display: none;">
+            <section class="about-dept">
+                <h2><i class="fas fa-project-diagram"></i> My Projects</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Active Projects</span>
                     </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Smart Attendance System</h3>
-                            <span class="status completed">Completed</span>
-                        </div>
-                        <p><strong>Team Lead:</strong> Sneha M</p>
-                        <p><strong>Team Members:</strong> 3 students</p>
-                        <p><strong>Description:</strong> Face recognition-based attendance system with real-time tracking and analytics dashboard.</p>
-                        <div class="project-progress">
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 100%"></div>
-                            </div>
-                            <span>100% Complete</span>
-                        </div>
-                        <div class="project-tech">
-                            <span class="tech-tag">OpenCV</span>
-                            <span class="tech-tag">Face Recognition</span>
-                            <span class="tech-tag">Flask</span>
-                        </div>
+                    <div class="stat-item">
+                        <span class="stat-number">85%</span>
+                        <span class="stat-label">Average Grade</span>
                     </div>
-
-                    <div class="project-card">
-                        <div class="project-header">
-                            <h3>Predictive Analytics Dashboard</h3>
-                            <span class="status planning">Planning</span>
-                        </div>
-                        <p><strong>Team Lead:</strong> Rahul Sharma</p>
-                        <p><strong>Team Members:</strong> 5 students</p>
-                        <p><strong>Description:</strong> Interactive dashboard for analyzing student performance and predicting academic outcomes.</p>
-                        <div class="project-progress">
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 25%"></div>
-                            </div>
-                            <span>25% Complete</span>
-                        </div>
-                        <div class="project-tech">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Machine Learning</span>
-                            <span class="tech-tag">D3.js</span>
-                        </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2</span>
+                        <span class="stat-label">Completed</span>
                     </div>
                 </div>
-            </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-project-diagram"></i> Project Title</th>
+                            <th><i class="fas fa-user"></i> Supervisor</th>
+                            <th><i class="fas fa-calendar"></i> Due Date</th>
+                            <th><i class="fas fa-status"></i> Status</th>
+                            <th><i class="fas fa-actions"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Chatbot Development</td>
+                            <td>Dr. Meera Nair</td>
+                            <td>2025-02-15</td>
+                            <td><span class="status in-progress">In Progress</span></td>
+                            <td><button onclick="viewProject('CHAT001')" class="btn-small">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>Data Analysis Project</td>
+                            <td>Prof. Rahul S</td>
+                            <td>2025-01-30</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td><button onclick="viewProject('DATA001')" class="btn-small">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
 
-            <div class="completed-projects">
-                <h2><i class="fas fa-trophy"></i> Completed Projects</h2>
-                <div class="projects-grid">
-                    <div class="project-card completed">
-                        <div class="project-header">
-                            <h3>Sentiment Analysis Tool</h3>
-                            <span class="status completed">Completed</span>
-                        </div>
-                        <p><strong>Team Lead:</strong> Priya Patel</p>
-                        <p><strong>Description:</strong> Real-time sentiment analysis tool for social media monitoring and brand reputation management.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">NLTK</span>
-                            <span class="tech-tag">Scikit-learn</span>
-                            <span class="tech-tag">Streamlit</span>
-                        </div>
+        <!-- Faculty/Admin View -->
+        <div id="faculty-view" style="display: none;">
+            <section class="about-dept">
+                <h2><i class="fas fa-project-diagram"></i> Project Management</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">15</span>
+                        <span class="stat-label">Total Projects</span>
                     </div>
-
-                    <div class="project-card completed">
-                        <div class="project-header">
-                            <h3>Recommendation System</h3>
-                            <span class="status completed">Completed</span>
-                        </div>
-                        <p><strong>Team Lead:</strong> Amit Kumar</p>
-                        <p><strong>Description:</strong> Collaborative filtering-based recommendation system for e-commerce applications.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Pandas</span>
-                            <span class="tech-tag">Surprise</span>
-                        </div>
+                    <div class="stat-item">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">In Progress</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">7</span>
+                        <span class="stat-label">Completed</span>
                     </div>
                 </div>
-            </div>
-        </section>
+                <div class="project-controls">
+                    <button onclick="createNewProject()" class="btn-primary">
+                        <i class="fas fa-plus"></i> Create New Project
+                    </button>
+                    <button onclick="exportProjects()" class="btn-secondary">
+                        <i class="fas fa-file-export"></i> Export Data
+                    </button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-project-diagram"></i> Project Title</th>
+                            <th><i class="fas fa-user"></i> Student</th>
+                            <th><i class="fas fa-calendar"></i> Due Date</th>
+                            <th><i class="fas fa-status"></i> Status</th>
+                            <th><i class="fas fa-grade"></i> Grade</th>
+                            <th><i class="fas fa-actions"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Chatbot for Campus</td>
+                            <td>Deepak R</td>
+                            <td>2025-02-15</td>
+                            <td><span class="status in-progress">In Progress</span></td>
+                            <td>-</td>
+                            <td>
+                                <button onclick="editProject('CHAT001')" class="btn-small">Edit</button>
+                                <button onclick="gradeProject('CHAT001')" class="btn-small">Grade</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Face Recognition Attendance</td>
+                            <td>Sneha M</td>
+                            <td>2025-01-20</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td>A+</td>
+                            <td>
+                                <button onclick="viewProject('FACE001')" class="btn-small">View</button>
+                                <button onclick="editGrade('FACE001')" class="btn-small">Edit Grade</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- Access Denied View -->
+        <div id="access-denied" style="display: none;">
+            <section class="about-dept">
+                <h2><i class="fas fa-exclamation-triangle"></i> Access Denied</h2>
+                <p>You do not have permission to access the projects page. Please contact your administrator.</p>
+                <a href="index.html" class="btn-primary">Return to Home</a>
+            </section>
+        </div>
     </main>
 
     <footer>
@@ -162,8 +163,6 @@
                 <h4><i class="fas fa-link"></i> Quick Links</h4>
                 <ul>
                     <li><a href="academics.html">Academics</a></li>
-                    <li><a href="labs.html">Labs</a></li>
-                    <li><a href="projects.html">Projects</a></li>
                     <li><a href="directory.html">Directory</a></li>
                 </ul>
             </div>
@@ -179,5 +178,51 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script>
+        // Check access and show appropriate view
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedUser = localStorage.getItem('currentUser');
+            const savedRole = localStorage.getItem('userRole');
+            
+            if (!savedUser || !savedRole) {
+                document.getElementById('access-denied').style.display = 'block';
+                return;
+            }
+            
+            const userRole = savedRole;
+            
+            if (userRole === 'student') {
+                document.getElementById('student-view').style.display = 'block';
+            } else if (userRole === 'faculty' || userRole === 'admin') {
+                document.getElementById('faculty-view').style.display = 'block';
+            } else {
+                document.getElementById('access-denied').style.display = 'block';
+            }
+        });
+
+        function viewProject(projectId) {
+            alert(`Viewing project ${projectId}`);
+        }
+
+        function createNewProject() {
+            alert('Create new project functionality');
+        }
+
+        function exportProjects() {
+            alert('Export projects functionality');
+        }
+
+        function editProject(projectId) {
+            alert(`Edit project ${projectId}`);
+        }
+
+        function gradeProject(projectId) {
+            alert(`Grade project ${projectId}`);
+        }
+
+        function editGrade(projectId) {
+            alert(`Edit grade for project ${projectId}`);
+        }
+    </script>
 </body>
 </html>

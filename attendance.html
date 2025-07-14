@@ -18,20 +18,7 @@
                     </a>
                 </div>
                 <ul class="nav-links">
-                    <li><a href="index.html" aria-label="Home"><i class="fas fa-home"></i> Home</a></li>
-                    <li class="dropdown">
-                        <a href="#" aria-label="Academics dropdown" aria-expanded="false">
-                            <i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i>
-                        </a>
-                        <div class="dropdown-content">
-                            <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
-                            <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
-                            <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
-                        </div>
-                    </li>
-                    <li><a href="attendance.html" aria-label="Attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
-                    <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
-                    <li><a href="login.html" aria-label="Login"><i class="fas fa-user"></i> Login</a></li>
+                    <!-- Navigation will be dynamically updated by main.js -->
                 </ul>
                 <div class="nav-toggle">
                     <span></span>
@@ -43,81 +30,119 @@
     </header>
 
     <main>
-        <section class="hero-content">
-            <h1><i class="fas fa-clipboard-check"></i> Attendance Management</h1>
-            <p>Track and manage student attendance for all courses and laboratory sessions.</p>
-        </section>
-
-        <section class="attendance-content">
-            <div class="attendance-section">
-                <h2><i class="fas fa-users"></i> Mark Attendance</h2>
-                <div class="attendance-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Student Name</th>
-                                <th>Roll Number</th>
-                                <th>Course</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Aakash Kumar</td>
-                                <td>2024AIML001</td>
-                                <td>Machine Learning</td>
-                                <td><span class="status present">Present</span></td>
-                                <td><button class="btn-secondary" onclick="toggleAttendance(this)">Mark Absent</button></td>
-                            </tr>
-                            <tr>
-                                <td>Divya Raj</td>
-                                <td>2024AIML002</td>
-                                <td>Data Science</td>
-                                <td><span class="status absent">Absent</span></td>
-                                <td><button class="btn-secondary" onclick="toggleAttendance(this)">Mark Present</button></td>
-                            </tr>
-                            <tr>
-                                <td>Rahul Sharma</td>
-                                <td>2024AIML003</td>
-                                <td>AI Fundamentals</td>
-                                <td><span class="status present">Present</span></td>
-                                <td><button class="btn-secondary" onclick="toggleAttendance(this)">Mark Absent</button></td>
-                            </tr>
-                            <tr>
-                                <td>Priya Patel</td>
-                                <td>2024AIML004</td>
-                                <td>Deep Learning</td>
-                                <td><span class="status absent">Absent</span></td>
-                                <td><button class="btn-secondary" onclick="toggleAttendance(this)">Mark Present</button></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="attendance-stats">
-                <h2><i class="fas fa-chart-bar"></i> Attendance Statistics</h2>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <h3>Total Students</h3>
-                        <span class="stat-number">150</span>
+        <!-- Student View -->
+        <div id="student-view" style="display: none;">
+            <section class="attendance-content">
+                <h2><i class="fas fa-clipboard-check"></i> My Attendance</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">85%</span>
+                        <span class="stat-label">Attendance Rate</span>
                     </div>
-                    <div class="stat-card">
-                        <h3>Present Today</h3>
-                        <span class="stat-number">142</span>
+                    <div class="stat-item">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Classes Attended</span>
                     </div>
-                    <div class="stat-card">
-                        <h3>Absent Today</h3>
-                        <span class="stat-number">8</span>
-                    </div>
-                    <div class="stat-card">
-                        <h3>Attendance Rate</h3>
-                        <span class="stat-number">94.7%</span>
+                    <div class="stat-item">
+                        <span class="stat-number">2</span>
+                        <span class="stat-label">Classes Missed</span>
                     </div>
                 </div>
-            </div>
-        </section>
+                <div class="attendance-form">
+                    <h3>Mark Today's Attendance</h3>
+                    <button onclick="markMyAttendance()" class="attendance-btn">
+                        <i class="fas fa-check"></i> Mark Present
+                    </button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-calendar"></i> Date</th>
+                            <th><i class="fas fa-clock"></i> Time</th>
+                            <th><i class="fas fa-book"></i> Subject</th>
+                            <th><i class="fas fa-status"></i> Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>2025-01-15</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
+                        <tr><td>2025-01-14</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
+                        <tr><td>2025-01-13</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status absent">Absent</span></td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- Faculty/Admin View -->
+        <div id="faculty-view" style="display: none;">
+            <section class="attendance-content">
+                <h2><i class="fas fa-clipboard-check"></i> Attendance Management</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">45</span>
+                        <span class="stat-label">Total Students</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">42</span>
+                        <span class="stat-label">Present Today</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">93%</span>
+                        <span class="stat-label">Attendance Rate</span>
+                    </div>
+                </div>
+                <div class="attendance-controls">
+                    <button onclick="markAllPresent()" class="btn-primary">
+                        <i class="fas fa-check-double"></i> Mark All Present
+                    </button>
+                    <button onclick="generateReport()" class="btn-secondary">
+                        <i class="fas fa-file-export"></i> Generate Report
+                    </button>
+                </div>
+                <table id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-user"></i> Student Name</th>
+                            <th><i class="fas fa-id-card"></i> ID</th>
+                            <th><i class="fas fa-clock"></i> Time</th>
+                            <th><i class="fas fa-status"></i> Status</th>
+                            <th><i class="fas fa-actions"></i> Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Aakash Kumar</td>
+                            <td>STU001</td>
+                            <td>10:05 AM</td>
+                            <td><span class="status present">Present</span></td>
+                            <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td>
+                        </tr>
+                        <tr>
+                            <td>Divya Raj</td>
+                            <td>STU002</td>
+                            <td>10:02 AM</td>
+                            <td><span class="status present">Present</span></td>
+                            <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td>
+                        </tr>
+                        <tr>
+                            <td>Rahul Sharma</td>
+                            <td>STU003</td>
+                            <td>-</td>
+                            <td><span class="status absent">Absent</span></td>
+                            <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Present</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- Access Denied View -->
+        <div id="access-denied" style="display: none;">
+            <section class="about-dept">
+                <h2><i class="fas fa-exclamation-triangle"></i> Access Denied</h2>
+                <p>You do not have permission to access the attendance page. Please contact your administrator.</p>
+                <a href="index.html" class="btn-primary">Return to Home</a>
+            </section>
+        </div>
     </main>
 
     <footer>
@@ -130,8 +155,6 @@
                 <h4><i class="fas fa-link"></i> Quick Links</h4>
                 <ul>
                     <li><a href="academics.html">Academics</a></li>
-                    <li><a href="labs.html">Labs</a></li>
-                    <li><a href="projects.html">Projects</a></li>
                     <li><a href="directory.html">Directory</a></li>
                 </ul>
             </div>
@@ -148,6 +171,47 @@
 
     <script src="js/main.js"></script>
     <script>
+        // Check access and show appropriate view
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedUser = localStorage.getItem('currentUser');
+            const savedRole = localStorage.getItem('userRole');
+            
+            if (!savedUser || !savedRole) {
+                document.getElementById('access-denied').style.display = 'block';
+                return;
+            }
+            
+            const userRole = savedRole;
+            
+            if (userRole === 'student') {
+                document.getElementById('student-view').style.display = 'block';
+            } else if (userRole === 'faculty' || userRole === 'admin') {
+                document.getElementById('faculty-view').style.display = 'block';
+            } else {
+                document.getElementById('access-denied').style.display = 'block';
+            }
+        });
+
+        function markMyAttendance() {
+            alert('Attendance marked successfully!');
+        }
+
+        function markAllPresent() {
+            const buttons = document.querySelectorAll('#attendanceTable .btn-small');
+            buttons.forEach(button => {
+                const row = button.closest('tr');
+                const statusCell = row.querySelector('.status');
+                statusCell.textContent = 'Present';
+                statusCell.className = 'status present';
+                button.textContent = 'Mark Absent';
+            });
+            alert('All students marked as present!');
+        }
+
+        function generateReport() {
+            alert('Attendance report generated successfully!');
+        }
+
         function toggleAttendance(button) {
             const row = button.closest('tr');
             const statusCell = row.querySelector('.status');

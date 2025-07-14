@@ -37,10 +37,17 @@
             </div>
         </section>
 
-        <section class="admin-content">
-            <div class="admin-grid">
-                <!-- User Management -->
-                <div class="admin-card user-management-card">
+        <div class="admin-panel-layout">
+            <aside class="admin-sidebar">
+                <ul class="admin-menu">
+                    <li class="admin-menu-item active" data-target="user-management-card"><i class="fas fa-users-cog"></i> User Management</li>
+                    <li class="admin-menu-item" data-target="settings-card"><i class="fas fa-cogs"></i> System Settings</li>
+                    <li class="admin-menu-item" data-target="monitoring-card"><i class="fas fa-server"></i> System Monitoring</li>
+                    <li class="admin-menu-item" data-target="backup-card"><i class="fas fa-database"></i> Backup & Maintenance</li>
+                </ul>
+            </aside>
+            <section class="admin-panel-content">
+                <div class="admin-card user-management-card" id="user-management-card">
                     <h3><i class="fas fa-users-cog"></i> User Management</h3>
                     <div class="user-controls">
                         <button onclick="addNewUser()" class="btn-primary">
@@ -110,9 +117,7 @@
                         </tbody>
                     </table>
                 </div>
-
-                <!-- System Settings -->
-                <div class="admin-card settings-card">
+                <div class="admin-card settings-card" id="settings-card" style="display:none;">
                     <h3><i class="fas fa-cogs"></i> System Settings</h3>
                     <div class="settings-section">
                         <h4><i class="fas fa-shield-alt"></i> Security Settings</h4>
@@ -169,9 +174,7 @@
                         </button>
                     </div>
                 </div>
-
-                <!-- System Monitoring -->
-                <div class="admin-card monitoring-card">
+                <div class="admin-card monitoring-card" id="monitoring-card" style="display:none;">
                     <h3><i class="fas fa-server"></i> System Monitoring</h3>
                     <div class="monitoring-stats">
                         <div class="monitor-item">
@@ -233,9 +236,7 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Backup & Maintenance -->
-                <div class="admin-card backup-card">
+                <div class="admin-card backup-card" id="backup-card" style="display:none;">
                     <h3><i class="fas fa-database"></i> Backup & Maintenance</h3>
                     <div class="backup-section">
                         <h4><i class="fas fa-cloud-upload-alt"></i> Backup Status</h4>
@@ -280,51 +281,9 @@
                         </div>
                     </div>
                 </div>
+            </section>
+        </div>
 
-                <!-- Reports & Analytics -->
-                <div class="admin-card reports-card">
-                    <h3><i class="fas fa-chart-pie"></i> Reports & Analytics</h3>
-                    <div class="reports-section">
-                        <h4><i class="fas fa-file-chart"></i> Generate Reports</h4>
-                        <div class="report-options">
-                            <div class="report-option">
-                                <label>User Activity Report</label>
-                                <button onclick="generateReport('user_activity')" class="btn-small">Generate</button>
-                            </div>
-                            <div class="report-option">
-                                <label>System Performance Report</label>
-                                <button onclick="generateReport('system_performance')" class="btn-small">Generate</button>
-                            </div>
-                            <div class="report-option">
-                                <label>Security Audit Report</label>
-                                <button onclick="generateReport('security_audit')" class="btn-small">Generate</button>
-                            </div>
-                            <div class="report-option">
-                                <label>Usage Statistics Report</label>
-                                <button onclick="generateReport('usage_stats')" class="btn-small">Generate</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="analytics-section">
-                        <h4><i class="fas fa-chart-line"></i> Quick Analytics</h4>
-                        <div class="analytics-summary">
-                            <div class="analytics-item">
-                                <span class="analytics-label">Active Users Today</span>
-                                <span class="analytics-value">45</span>
-                            </div>
-                            <div class="analytics-item">
-                                <span class="analytics-label">Failed Login Attempts</span>
-                                <span class="analytics-value">3</span>
-                            </div>
-                            <div class="analytics-item">
-                                <span class="analytics-label">System Uptime</span>
-                                <span class="analytics-value">99.8%</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer>
@@ -425,6 +384,18 @@
         // Initialize admin panel when page loads
         document.addEventListener('DOMContentLoaded', function() {
             loadAdminContent();
+        });
+
+        // Sidebar menu logic
+        document.querySelectorAll('.admin-menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.admin-menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const target = this.getAttribute('data-target');
+                document.querySelectorAll('.admin-panel-content .admin-card').forEach(card => {
+                    card.style.display = (card.id === target) ? '' : 'none';
+                });
+            });
         });
     </script>
 </body>

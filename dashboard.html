@@ -37,10 +37,19 @@
             </div>
         </section>
 
-        <section class="dashboard-content">
-            <div class="dashboard-grid">
-                <!-- Quick Stats -->
-                <div class="dashboard-card stats-card">
+        <div class="dashboard-panel-layout">
+            <aside class="dashboard-sidebar">
+                <ul class="dashboard-menu">
+                    <li class="dashboard-menu-item active" data-target="stats-card"><i class="fas fa-chart-line"></i> Quick Stats</li>
+                    <li class="dashboard-menu-item" data-target="activity-card"><i class="fas fa-history"></i> Recent Activity</li>
+                    <li class="dashboard-menu-item" data-target="actions-card"><i class="fas fa-bolt"></i> Quick Actions</li>
+                    <li class="dashboard-menu-item" data-target="notifications-card"><i class="fas fa-bell"></i> Notifications</li>
+                    <li class="dashboard-menu-item" data-target="deadlines-card"><i class="fas fa-clock"></i> Deadlines</li>
+                    <li class="dashboard-menu-item" data-target="chart-card"><i class="fas fa-chart-area"></i> Performance</li>
+                </ul>
+            </aside>
+            <section class="dashboard-panel-content">
+                <div class="dashboard-card stats-card" id="stats-card">
                     <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
                     <div class="stats-grid">
                         <div class="stat-item">
@@ -81,48 +90,39 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Recent Activity -->
-                <div class="dashboard-card activity-card">
+                <div class="dashboard-card activity-card" id="activity-card" style="display:none;">
                     <h3><i class="fas fa-history"></i> Recent Activity</h3>
                     <div class="activity-list" id="activityList">
                         <!-- Activity items will be loaded dynamically -->
                     </div>
                 </div>
-
-                <!-- Quick Actions -->
-                <div class="dashboard-card actions-card">
+                <div class="dashboard-card actions-card" id="actions-card" style="display:none;">
                     <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
                     <div class="actions-grid" id="quickActions">
                         <!-- Quick actions will be loaded based on user role -->
                     </div>
                 </div>
-
-                <!-- Notifications -->
-                <div class="dashboard-card notifications-card">
+                <div class="dashboard-card notifications-card" id="notifications-card" style="display:none;">
                     <h3><i class="fas fa-bell"></i> Notifications</h3>
                     <div class="notifications-list" id="notificationsList">
                         <!-- Notifications will be loaded dynamically -->
                     </div>
                 </div>
-
-                <!-- Upcoming Deadlines -->
-                <div class="dashboard-card deadlines-card">
+                <div class="dashboard-card deadlines-card" id="deadlines-card" style="display:none;">
                     <h3><i class="fas fa-clock"></i> Upcoming Deadlines</h3>
                     <div class="deadlines-list" id="deadlinesList">
                         <!-- Deadlines will be loaded dynamically -->
                     </div>
                 </div>
-
-                <!-- Performance Chart -->
-                <div class="dashboard-card chart-card">
+                <div class="dashboard-card chart-card" id="chart-card" style="display:none;">
                     <h3><i class="fas fa-chart-area"></i> Performance Overview</h3>
                     <div class="chart-container">
                         <canvas id="performanceChart"></canvas>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
+
     </main>
 
     <footer>
@@ -194,10 +194,10 @@
 
             if (userRole === ROLES.STUDENT) {
                 activities = [
-                    { icon: 'fas fa-check', text: 'Marked attendance for AI Fundamentals', time: '2 hours ago' },
                     { icon: 'fas fa-upload', text: 'Submitted project proposal', time: '1 day ago' },
                     { icon: 'fas fa-book', text: 'Accessed course materials', time: '2 days ago' },
-                    { icon: 'fas fa-user', text: 'Updated profile information', time: '3 days ago' }
+                    { icon: 'fas fa-user', text: 'Updated profile information', time: '3 days ago' },
+                    { icon: 'fas fa-graduation-cap', text: 'Viewed academic programmes', time: '4 days ago' }
                 ];
             } else if (userRole === ROLES.FACULTY) {
                 activities = [
@@ -234,10 +234,10 @@
 
             if (userRole === ROLES.STUDENT) {
                 actions = [
-                    { icon: 'fas fa-clipboard-check', text: 'Mark Attendance', action: 'markAttendance()' },
                     { icon: 'fas fa-upload', text: 'Submit Assignment', action: 'submitAssignment()' },
                     { icon: 'fas fa-calendar', text: 'View Schedule', action: 'viewSchedule()' },
-                    { icon: 'fas fa-book', text: 'Access Materials', action: 'accessMaterials()' }
+                    { icon: 'fas fa-book', text: 'Access Materials', action: 'accessMaterials()' },
+                    { icon: 'fas fa-address-book', text: 'Faculty Directory', action: 'viewFacultyDirectory()' }
                 ];
             } else if (userRole === ROLES.FACULTY) {
                 actions = [
@@ -375,6 +375,10 @@
             alert('Course materials portal coming soon...');
         }
 
+        function viewFacultyDirectory() {
+            window.location.href = 'directory.html';
+        }
+
         function takeAttendance() {
             window.location.href = 'attendance.html';
         }
@@ -406,6 +410,18 @@
         // Initialize dashboard when page loads
         document.addEventListener('DOMContentLoaded', function() {
             loadDashboardContent();
+        });
+
+        // Sidebar menu logic for dashboard
+        document.querySelectorAll('.dashboard-menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.dashboard-menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const target = this.getAttribute('data-target');
+                document.querySelectorAll('.dashboard-panel-content .dashboard-card').forEach(card => {
+                    card.style.display = (card.id === target) ? '' : 'none';
+                });
+            });
         });
     </script>
 </body>

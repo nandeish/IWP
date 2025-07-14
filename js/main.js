@@ -12,11 +12,12 @@ const ROLES = {
   GUEST: 'guest'
 };
 
+// --- Role-based permissions update ---
 const PERMISSIONS = {
-  [ROLES.GUEST]: ['view_home', 'view_academics', 'view_labs'],
-  [ROLES.STUDENT]: ['view_home', 'view_academics', 'view_labs', 'mark_attendance', 'view_projects', 'view_faculty_directory', 'view_grades'],
-  [ROLES.FACULTY]: ['view_home', 'view_academics', 'view_labs', 'manage_attendance', 'manage_projects', 'view_faculty_directory', 'view_student_directory', 'manage_grades', 'view_analytics'],
-  [ROLES.ADMIN]: ['view_home', 'view_academics', 'view_labs', 'manage_attendance', 'manage_projects', 'view_faculty_directory', 'view_student_directory', 'manage_grades', 'view_analytics', 'manage_users', 'manage_system']
+  [ROLES.GUEST]: ['view_home', 'view_academics'],
+  [ROLES.STUDENT]: ['view_home', 'view_academics', 'view_faculty_directory', 'view_profile'],
+  [ROLES.FACULTY]: ['view_home', 'view_academics', 'view_student_directory', 'view_faculty_directory', 'manage_attendance', 'view_analytics', 'view_profile'],
+  [ROLES.ADMIN]: ['view_home', 'view_academics', 'view_student_directory', 'view_faculty_directory', 'manage_users', 'manage_system', 'view_analytics', 'view_profile'],
 };
 
 // Sample user database (in real app, this would be server-side)
@@ -72,6 +73,20 @@ function checkAuth(requiredRole) {
 
 // Initialize user session
 function initializeSession() {
+  // Always start with a clean state for index.html
+  const currentPage = window.location.pathname.split('/').pop();
+  
+  if (currentPage === 'index.html' || currentPage === '') {
+    // Clear any existing session data on home page
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('userRole');
+    currentUser = null;
+    userRole = null;
+    updateNavigation();
+    return;
+  }
+  
+  // For other pages, check for saved session
   const savedUser = localStorage.getItem('currentUser');
   const savedRole = localStorage.getItem('userRole');
   
@@ -110,33 +125,36 @@ function updateNavigation() {
         <i class="fas fa-graduation-cap"></i> Academics <i class="fas fa-caret-down"></i>
       </a>
       <div class="dropdown-content">
-        <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
-        <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
-        ${hasPermission('view_projects') ? '<a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>' : ''}
+        <a href="academics.html"><i class="fas fa-book"></i> Programmes</a>
       </div>
     </li>
   `;
 
   // Add role-specific links
-  if (hasPermission('mark_attendance') || hasPermission('manage_attendance')) {
-    navLinks.innerHTML += `
-      <li><a href="attendance.html" aria-label="Attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
-    `;
-  }
-
-  if (hasPermission('view_faculty_directory') || hasPermission('view_student_directory')) {
+  // Directory
+  if (userRole === ROLES.FACULTY || userRole === ROLES.ADMIN) {
     navLinks.innerHTML += `
       <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
     `;
+  } else if (userRole === ROLES.STUDENT) {
+    navLinks.innerHTML += `
+      <li><a href="directory.html" aria-label="Faculty Directory"><i class="fas fa-address-book"></i> Faculty Directory</a></li>
+    `;
   }
-
-  if (hasPermission('view_analytics')) {
+  // Analytics (admin only)
+  if (userRole === ROLES.ADMIN) {
     navLinks.innerHTML += `
       <li><a href="analytics.html" aria-label="Analytics"><i class="fas fa-chart-bar"></i> Analytics</a></li>
     `;
   }
-
-  if (hasPermission('manage_users')) {
+  // Attendance (faculty only)
+  if (userRole === ROLES.FACULTY) {
+    navLinks.innerHTML += `
+      <li><a href="attendance.html" aria-label="Attendance"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+    `;
+  }
+  // Admin page (admin only)
+  if (userRole === ROLES.ADMIN) {
     navLinks.innerHTML += `
       <li><a href="admin.html" aria-label="Admin"><i class="fas fa-cog"></i> Admin</a></li>
     `;
@@ -166,328 +184,24 @@ function updateNavigation() {
   initializeDropdowns();
 }
 
-// Load role-based content
+// Load role-based content - simplified since HTML is now in separate files
 function loadRoleBasedContent() {
   const currentPage = window.location.pathname.split('/').pop();
   
-  switch (currentPage) {
-    case 'attendance.html':
-      loadAttendanceContent();
-      break;
-    case 'projects.html':
-      loadProjectsContent();
-      break;
-    case 'directory.html':
-      loadDirectoryContent();
-      break;
-    case 'dashboard.html':
-      loadDashboardContent();
-      break;
-    case 'analytics.html':
-      loadAnalyticsContent();
-      break;
-    case 'admin.html':
-      loadAdminContent();
-      break;
-  }
+  // The HTML files now handle their own role-based content display
+  // This function is kept for any additional JavaScript functionality needed
+  console.log(`Loading content for page: ${currentPage}`);
 }
 
-// Role-based content loaders
-function loadAttendanceContent() {
-  if (!checkAuth()) return;
-  
-  const main = document.querySelector('main');
-  if (!main) return;
+// Role-based content loaders - removed since HTML is now in separate files
+// The HTML files handle their own role-based content display
 
-  if (userRole === ROLES.STUDENT) {
-    main.innerHTML = `
-      <section class="about-dept">
-        <h2><i class="fas fa-clipboard-check"></i> My Attendance</h2>
-        <div class="stats-container">
-          <div class="stat-item">
-            <span class="stat-number">85%</span>
-            <span class="stat-label">Attendance Rate</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">12</span>
-            <span class="stat-label">Classes Attended</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">2</span>
-            <span class="stat-label">Classes Missed</span>
-          </div>
-        </div>
-        <div class="attendance-form">
-          <h3>Mark Today's Attendance</h3>
-          <button onclick="markMyAttendance()" class="attendance-btn">
-            <i class="fas fa-check"></i> Mark Present
-          </button>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th><i class="fas fa-calendar"></i> Date</th>
-              <th><i class="fas fa-clock"></i> Time</th>
-              <th><i class="fas fa-book"></i> Subject</th>
-              <th><i class="fas fa-status"></i> Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>2025-01-15</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
-            <tr><td>2025-01-14</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
-            <tr><td>2025-01-13</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status absent">Absent</span></td></tr>
-          </tbody>
-        </table>
-      </section>
-    `;
-  } else if (userRole === ROLES.FACULTY || userRole === ROLES.ADMIN) {
-    main.innerHTML = `
-      <section class="about-dept">
-        <h2><i class="fas fa-clipboard-check"></i> Attendance Management</h2>
-        <div class="stats-container">
-          <div class="stat-item">
-            <span class="stat-number">45</span>
-            <span class="stat-label">Total Students</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">42</span>
-            <span class="stat-label">Present Today</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">93%</span>
-            <span class="stat-label">Attendance Rate</span>
-          </div>
-        </div>
-        <div class="attendance-controls">
-          <button onclick="markAllPresent()" class="btn-primary">
-            <i class="fas fa-check-double"></i> Mark All Present
-          </button>
-          <button onclick="generateReport()" class="btn-secondary">
-            <i class="fas fa-file-export"></i> Generate Report
-          </button>
-        </div>
-        <table id="attendanceTable">
-          <thead>
-            <tr>
-              <th><i class="fas fa-user"></i> Student Name</th>
-              <th><i class="fas fa-id-card"></i> ID</th>
-              <th><i class="fas fa-clock"></i> Time</th>
-              <th><i class="fas fa-status"></i> Status</th>
-              <th><i class="fas fa-actions"></i> Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Aakash Kumar</td>
-              <td>STU001</td>
-              <td>10:05 AM</td>
-              <td><span class="status present">Present</span></td>
-              <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td>
-            </tr>
-            <tr>
-              <td>Divya Raj</td>
-              <td>STU002</td>
-              <td>10:02 AM</td>
-              <td><span class="status present">Present</span></td>
-              <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td>
-            </tr>
-            <tr>
-              <td>Rahul Sharma</td>
-              <td>STU003</td>
-              <td>-</td>
-              <td><span class="status absent">Absent</span></td>
-              <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Present</button></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    `;
-  }
-}
-
-function loadProjectsContent() {
-  if (!checkAuth()) return;
-  
-  const main = document.querySelector('main');
-  if (!main) return;
-
-  if (userRole === ROLES.STUDENT) {
-    main.innerHTML = `
-      <section class="about-dept">
-        <h2><i class="fas fa-project-diagram"></i> My Projects</h2>
-        <div class="stats-container">
-          <div class="stat-item">
-            <span class="stat-number">3</span>
-            <span class="stat-label">Active Projects</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">85%</span>
-            <span class="stat-label">Average Grade</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">2</span>
-            <span class="stat-label">Completed</span>
-          </div>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th><i class="fas fa-project-diagram"></i> Project Title</th>
-              <th><i class="fas fa-user"></i> Supervisor</th>
-              <th><i class="fas fa-calendar"></i> Due Date</th>
-              <th><i class="fas fa-status"></i> Status</th>
-              <th><i class="fas fa-actions"></i> Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Chatbot Development</td>
-              <td>Dr. Meera Nair</td>
-              <td>2025-02-15</td>
-              <td><span class="status in-progress">In Progress</span></td>
-              <td><button onclick="viewProject('CHAT001')" class="btn-small">View</button></td>
-            </tr>
-            <tr>
-              <td>Data Analysis Project</td>
-              <td>Prof. Rahul S</td>
-              <td>2025-01-30</td>
-              <td><span class="status completed">Completed</span></td>
-              <td><button onclick="viewProject('DATA001')" class="btn-small">View</button></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    `;
-  } else if (userRole === ROLES.FACULTY || userRole === ROLES.ADMIN) {
-    main.innerHTML = `
-      <section class="about-dept">
-        <h2><i class="fas fa-project-diagram"></i> Project Management</h2>
-        <div class="stats-container">
-          <div class="stat-item">
-            <span class="stat-number">15</span>
-            <span class="stat-label">Total Projects</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">8</span>
-            <span class="stat-label">In Progress</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">7</span>
-            <span class="stat-label">Completed</span>
-          </div>
-        </div>
-        <div class="project-controls">
-          <button onclick="createNewProject()" class="btn-primary">
-            <i class="fas fa-plus"></i> Create New Project
-          </button>
-          <button onclick="exportProjects()" class="btn-secondary">
-            <i class="fas fa-file-export"></i> Export Data
-          </button>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th><i class="fas fa-project-diagram"></i> Project Title</th>
-              <th><i class="fas fa-user"></i> Student</th>
-              <th><i class="fas fa-calendar"></i> Due Date</th>
-              <th><i class="fas fa-status"></i> Status</th>
-              <th><i class="fas fa-grade"></i> Grade</th>
-              <th><i class="fas fa-actions"></i> Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Chatbot for Campus</td>
-              <td>Deepak R</td>
-              <td>2025-02-15</td>
-              <td><span class="status in-progress">In Progress</span></td>
-              <td>-</td>
-              <td>
-                <button onclick="editProject('CHAT001')" class="btn-small">Edit</button>
-                <button onclick="gradeProject('CHAT001')" class="btn-small">Grade</button>
-              </td>
-            </tr>
-            <tr>
-              <td>Face Recognition Attendance</td>
-              <td>Sneha M</td>
-              <td>2025-01-20</td>
-              <td><span class="status completed">Completed</span></td>
-              <td>A+</td>
-              <td>
-                <button onclick="viewProject('FACE001')" class="btn-small">View</button>
-                <button onclick="editGrade('FACE001')" class="btn-small">Edit Grade</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    `;
-  }
-}
+// loadProjectsContent function removed - HTML is now in projects.html file
 
 function loadDirectoryContent() {
-  if (!checkAuth()) return;
-  
-  const main = document.querySelector('main');
-  if (!main) return;
-
-  const isFaculty = userRole === ROLES.FACULTY || userRole === ROLES.ADMIN;
-  
-  main.innerHTML = `
-    <section class="about-dept">
-      <h2><i class="fas fa-address-book"></i> Faculty & Student Directory</h2>
-      <div class="directory-controls">
-        <input type="text" id="searchInput" onkeyup="searchDirectory()" placeholder="Search for names, roles, or departments..." class="search-input"/>
-        ${isFaculty ? '<button onclick="exportDirectory()" class="btn-secondary"><i class="fas fa-file-export"></i> Export</button>' : ''}
-      </div>
-      <table id="directoryTable">
-        <thead>
-          <tr>
-            <th><i class="fas fa-user"></i> Name</th>
-            <th><i class="fas fa-id-card"></i> ID</th>
-            <th><i class="fas fa-user-tag"></i> Role</th>
-            <th><i class="fas fa-envelope"></i> Email</th>
-            <th><i class="fas fa-phone"></i> Phone</th>
-            ${isFaculty ? '<th><i class="fas fa-actions"></i> Actions</th>' : ''}
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Dr. Meera Nair</td>
-            <td>FAC001</td>
-            <td><span class="role faculty">Professor</span></td>
-            <td>meera@college.edu</td>
-            <td>+91-98765-43210</td>
-            ${isFaculty ? '<td><button onclick="contactUser(\'FAC001\')" class="btn-small">Contact</button></td>' : ''}
-          </tr>
-          <tr>
-            <td>Rahul S</td>
-            <td>FAC002</td>
-            <td><span class="role faculty">Assistant Professor</span></td>
-            <td>rahul.s@college.edu</td>
-            <td>+91-98765-43211</td>
-            ${isFaculty ? '<td><button onclick="contactUser(\'FAC002\')" class="btn-small">Contact</button></td>' : ''}
-          </tr>
-          <tr>
-            <td>Aakash Kumar</td>
-            <td>STU001</td>
-            <td><span class="role student">Student</span></td>
-            <td>aakash.k@college.edu</td>
-            <td>+91-98765-43212</td>
-            ${isFaculty ? '<td><button onclick="viewStudent(\'STU001\')" class="btn-small">View Details</button></td>' : ''}
-          </tr>
-          <tr>
-            <td>Divya Raj</td>
-            <td>STU002</td>
-            <td><span class="role student">Student</span></td>
-            <td>divya.r@college.edu</td>
-            <td>+91-98765-43213</td>
-            ${isFaculty ? '<td><button onclick="viewStudent(\'STU002\')" class="btn-small">View Details</button></td>' : ''}
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  `;
+  // Directory content is now handled by directory.html file
+  // This function is kept for any additional JavaScript functionality needed
+  console.log('Directory content loaded from HTML file');
 }
 
 // Enhanced attendance toggle with role-based functionality
@@ -1050,6 +764,13 @@ function addLoadingScreen() {
 
 // Initialize all enhancements when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+  // Clear any existing session data on page load
+  const currentPage = window.location.pathname.split('/').pop();
+  if (currentPage === 'index.html' || currentPage === '') {
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('userRole');
+  }
+  
   initializeSession(); // Initialize user session first
   initializeDropdowns();
   addImageLoadingAnimations();
