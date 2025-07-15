@@ -9,10 +9,10 @@
 </head>
 <body>
   <header>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main Navigation">
       <div class="nav-container">
         <div class="nav-logo">
-          <a href="index.html">
+          <a href="index.html" aria-label="AIML & DS Home">
             <img src="pictures/dept_logo.png" alt="AIML & DS Department Logo" style="height: 40px; margin-right: 10px;">
             <span>AIML & DS</span>
           </a>
@@ -25,6 +25,8 @@
             </a>
             <div class="dropdown-content">
               <a href="academics.html"><i class="fas fa-book"></i> Courses</a>
+              <a href="labs.html"><i class="fas fa-flask"></i> Lab Info</a>
+              <a href="projects.html"><i class="fas fa-project-diagram"></i> Project Tracking</a>
             </div>
           </li>
           <li><a href="directory.html" aria-label="Directory"><i class="fas fa-address-book"></i> Directory</a></li>
@@ -39,7 +41,7 @@
             </div>
           </li>
         </ul>
-        <div class="nav-toggle">
+        <div class="nav-toggle" aria-label="Toggle navigation" tabindex="0">
           <span></span>
           <span></span>
           <span></span>
@@ -52,7 +54,7 @@
     <!-- Hero Section with Floating Elements -->
     <section class="hero-section" aria-label="Department Hero">
       <div class="hero-background">
-        <div class="floating-shapes">
+        <div class="floating-shapes" aria-hidden="true">
           <div class="shape shape-1"></div>
           <div class="shape shape-2"></div>
           <div class="shape shape-3"></div>
@@ -346,7 +348,7 @@
       </article>
 
       <!-- Sidebar Content -->
-      <aside class="sidebar-content">
+      <aside class="sidebar-content" aria-label="Department Highlights and News">
         <!-- Department Statistics -->
         <section class="stats" aria-label="Department Statistics">
           <header class="section-header">

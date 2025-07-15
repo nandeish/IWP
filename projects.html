@@ -30,126 +30,130 @@
     </header>
 
     <main>
-        <!-- Student View -->
-        <div id="student-view" style="display: none;">
-            <section class="about-dept">
-                <h2><i class="fas fa-project-diagram"></i> My Projects</h2>
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <span class="stat-number">3</span>
-                        <span class="stat-label">Active Projects</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">85%</span>
-                        <span class="stat-label">Average Grade</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">2</span>
-                        <span class="stat-label">Completed</span>
-                    </div>
+        <div class="main-content-wrapper">
+            <div class="primary-content">
+                <!-- Student View -->
+                <div id="student-view" style="display: none;">
+                    <section class="about-dept">
+                        <h2><i class="fas fa-project-diagram"></i> My Projects</h2>
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <span class="stat-number">3</span>
+                                <span class="stat-label">Active Projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">85%</span>
+                                <span class="stat-label">Average Grade</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">2</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-project-diagram"></i> Project Title</th>
+                                    <th><i class="fas fa-user"></i> Supervisor</th>
+                                    <th><i class="fas fa-calendar"></i> Due Date</th>
+                                    <th><i class="fas fa-status"></i> Status</th>
+                                    <th><i class="fas fa-actions"></i> Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Chatbot Development</td>
+                                    <td>Dr. Meera Nair</td>
+                                    <td>2025-02-15</td>
+                                    <td><span class="status in-progress">In Progress</span></td>
+                                    <td><button onclick="viewProject('CHAT001')" class="btn-small">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Data Analysis Project</td>
+                                    <td>Prof. Rahul S</td>
+                                    <td>2025-01-30</td>
+                                    <td><span class="status completed">Completed</span></td>
+                                    <td><button onclick="viewProject('DATA001')" class="btn-small">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
                 </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th><i class="fas fa-project-diagram"></i> Project Title</th>
-                            <th><i class="fas fa-user"></i> Supervisor</th>
-                            <th><i class="fas fa-calendar"></i> Due Date</th>
-                            <th><i class="fas fa-status"></i> Status</th>
-                            <th><i class="fas fa-actions"></i> Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Chatbot Development</td>
-                            <td>Dr. Meera Nair</td>
-                            <td>2025-02-15</td>
-                            <td><span class="status in-progress">In Progress</span></td>
-                            <td><button onclick="viewProject('CHAT001')" class="btn-small">View</button></td>
-                        </tr>
-                        <tr>
-                            <td>Data Analysis Project</td>
-                            <td>Prof. Rahul S</td>
-                            <td>2025-01-30</td>
-                            <td><span class="status completed">Completed</span></td>
-                            <td><button onclick="viewProject('DATA001')" class="btn-small">View</button></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-        </div>
 
-        <!-- Faculty/Admin View -->
-        <div id="faculty-view" style="display: none;">
-            <section class="about-dept">
-                <h2><i class="fas fa-project-diagram"></i> Project Management</h2>
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <span class="stat-number">15</span>
-                        <span class="stat-label">Total Projects</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">8</span>
-                        <span class="stat-label">In Progress</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">7</span>
-                        <span class="stat-label">Completed</span>
-                    </div>
+                <!-- Faculty/Admin View -->
+                <div id="faculty-view" style="display: none;">
+                    <section class="about-dept">
+                        <h2><i class="fas fa-project-diagram"></i> Project Management</h2>
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <span class="stat-number">15</span>
+                                <span class="stat-label">Total Projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">In Progress</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">7</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                        </div>
+                        <div class="project-controls">
+                            <button onclick="createNewProject()" class="btn-primary">
+                                <i class="fas fa-plus"></i> Create New Project
+                            </button>
+                            <button onclick="exportProjects()" class="btn-secondary">
+                                <i class="fas fa-file-export"></i> Export Data
+                            </button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-project-diagram"></i> Project Title</th>
+                                    <th><i class="fas fa-user"></i> Student</th>
+                                    <th><i class="fas fa-calendar"></i> Due Date</th>
+                                    <th><i class="fas fa-status"></i> Status</th>
+                                    <th><i class="fas fa-grade"></i> Grade</th>
+                                    <th><i class="fas fa-actions"></i> Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Chatbot for Campus</td>
+                                    <td>Deepak R</td>
+                                    <td>2025-02-15</td>
+                                    <td><span class="status in-progress">In Progress</span></td>
+                                    <td>-</td>
+                                    <td>
+                                        <button onclick="editProject('CHAT001')" class="btn-small">Edit</button>
+                                        <button onclick="gradeProject('CHAT001')" class="btn-small">Grade</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Face Recognition Attendance</td>
+                                    <td>Sneha M</td>
+                                    <td>2025-01-20</td>
+                                    <td><span class="status completed">Completed</span></td>
+                                    <td>A+</td>
+                                    <td>
+                                        <button onclick="viewProject('FACE001')" class="btn-small">View</button>
+                                        <button onclick="editGrade('FACE001')" class="btn-small">Edit Grade</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
                 </div>
-                <div class="project-controls">
-                    <button onclick="createNewProject()" class="btn-primary">
-                        <i class="fas fa-plus"></i> Create New Project
-                    </button>
-                    <button onclick="exportProjects()" class="btn-secondary">
-                        <i class="fas fa-file-export"></i> Export Data
-                    </button>
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th><i class="fas fa-project-diagram"></i> Project Title</th>
-                            <th><i class="fas fa-user"></i> Student</th>
-                            <th><i class="fas fa-calendar"></i> Due Date</th>
-                            <th><i class="fas fa-status"></i> Status</th>
-                            <th><i class="fas fa-grade"></i> Grade</th>
-                            <th><i class="fas fa-actions"></i> Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Chatbot for Campus</td>
-                            <td>Deepak R</td>
-                            <td>2025-02-15</td>
-                            <td><span class="status in-progress">In Progress</span></td>
-                            <td>-</td>
-                            <td>
-                                <button onclick="editProject('CHAT001')" class="btn-small">Edit</button>
-                                <button onclick="gradeProject('CHAT001')" class="btn-small">Grade</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Face Recognition Attendance</td>
-                            <td>Sneha M</td>
-                            <td>2025-01-20</td>
-                            <td><span class="status completed">Completed</span></td>
-                            <td>A+</td>
-                            <td>
-                                <button onclick="viewProject('FACE001')" class="btn-small">View</button>
-                                <button onclick="editGrade('FACE001')" class="btn-small">Edit Grade</button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-        </div>
 
-        <!-- Access Denied View -->
-        <div id="access-denied" style="display: none;">
-            <section class="about-dept">
-                <h2><i class="fas fa-exclamation-triangle"></i> Access Denied</h2>
-                <p>You do not have permission to access the projects page. Please contact your administrator.</p>
-                <a href="index.html" class="btn-primary">Return to Home</a>
-            </section>
+                <!-- Access Denied View -->
+                <div id="access-denied" style="display: none;">
+                    <section class="about-dept">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Access Denied</h2>
+                        <p>You do not have permission to access the projects page. Please contact your administrator.</p>
+                        <a href="index.html" class="btn-primary">Return to Home</a>
+                    </section>
+                </div>
+            </div>
         </div>
     </main>
 

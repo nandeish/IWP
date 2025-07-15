@@ -37,8 +37,8 @@
             </div>
         </section>
 
-        <div class="dashboard-panel-layout">
-            <aside class="dashboard-sidebar">
+        <div class="main-content-wrapper">
+            <aside class="sidebar-content">
                 <ul class="dashboard-menu">
                     <li class="dashboard-menu-item active" data-target="stats-card"><i class="fas fa-chart-line"></i> Quick Stats</li>
                     <li class="dashboard-menu-item" data-target="activity-card"><i class="fas fa-history"></i> Recent Activity</li>
@@ -48,7 +48,7 @@
                     <li class="dashboard-menu-item" data-target="chart-card"><i class="fas fa-chart-area"></i> Performance</li>
                 </ul>
             </aside>
-            <section class="dashboard-panel-content">
+            <section class="primary-content">
                 <div class="dashboard-card stats-card" id="stats-card">
                     <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
                     <div class="stats-grid">
@@ -418,7 +418,7 @@
                 document.querySelectorAll('.dashboard-menu-item').forEach(i => i.classList.remove('active'));
                 this.classList.add('active');
                 const target = this.getAttribute('data-target');
-                document.querySelectorAll('.dashboard-panel-content .dashboard-card').forEach(card => {
+                document.querySelectorAll('.primary-content .dashboard-card').forEach(card => {
                     card.style.display = (card.id === target) ? '' : 'none';
                 });
             });

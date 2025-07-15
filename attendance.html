@@ -30,118 +30,122 @@
     </header>
 
     <main>
-        <!-- Student View -->
-        <div id="student-view" style="display: none;">
-            <section class="attendance-content">
-                <h2><i class="fas fa-clipboard-check"></i> My Attendance</h2>
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <span class="stat-number">85%</span>
-                        <span class="stat-label">Attendance Rate</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">12</span>
-                        <span class="stat-label">Classes Attended</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">2</span>
-                        <span class="stat-label">Classes Missed</span>
-                    </div>
+        <div class="main-content-wrapper">
+            <div class="primary-content">
+                <!-- Student View -->
+                <div id="student-view" style="display: none; width:100%;max-width:none;">
+                    <section class="attendance-content" style="width:100%;max-width:none;">
+                        <h2><i class="fas fa-clipboard-check"></i> My Attendance</h2>
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <span class="stat-number">85%</span>
+                                <span class="stat-label">Attendance Rate</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">Classes Attended</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">2</span>
+                                <span class="stat-label">Classes Missed</span>
+                            </div>
+                        </div>
+                        <div class="attendance-form">
+                            <h3>Mark Today's Attendance</h3>
+                            <button onclick="markMyAttendance()" class="attendance-btn">
+                                <i class="fas fa-check"></i> Mark Present
+                            </button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-calendar"></i> Date</th>
+                                    <th><i class="fas fa-clock"></i> Time</th>
+                                    <th><i class="fas fa-book"></i> Subject</th>
+                                    <th><i class="fas fa-status"></i> Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>2025-01-15</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
+                                <tr><td>2025-01-14</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
+                                <tr><td>2025-01-13</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status absent">Absent</span></td></tr>
+                            </tbody>
+                        </table>
+                    </section>
                 </div>
-                <div class="attendance-form">
-                    <h3>Mark Today's Attendance</h3>
-                    <button onclick="markMyAttendance()" class="attendance-btn">
-                        <i class="fas fa-check"></i> Mark Present
-                    </button>
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th><i class="fas fa-calendar"></i> Date</th>
-                            <th><i class="fas fa-clock"></i> Time</th>
-                            <th><i class="fas fa-book"></i> Subject</th>
-                            <th><i class="fas fa-status"></i> Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>2025-01-15</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
-                        <tr><td>2025-01-14</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status present">Present</span></td></tr>
-                        <tr><td>2025-01-13</td><td>10:00 AM</td><td>AI Fundamentals</td><td><span class="status absent">Absent</span></td></tr>
-                    </tbody>
-                </table>
-            </section>
-        </div>
 
-        <!-- Faculty/Admin View -->
-        <div id="faculty-view" style="display: none;">
-            <section class="attendance-content">
-                <h2><i class="fas fa-clipboard-check"></i> Attendance Management</h2>
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <span class="stat-number">45</span>
-                        <span class="stat-label">Total Students</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">42</span>
-                        <span class="stat-label">Present Today</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">93%</span>
-                        <span class="stat-label">Attendance Rate</span>
-                    </div>
+                <!-- Faculty/Admin View -->
+                <div id="faculty-view" style="display: none; width:100%;max-width:none;">
+                    <section class="attendance-content" style="width:100%;max-width:none;">
+                        <h2><i class="fas fa-clipboard-check"></i> Attendance Management</h2>
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <span class="stat-number">45</span>
+                                <span class="stat-label">Total Students</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">42</span>
+                                <span class="stat-label">Present Today</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">93%</span>
+                                <span class="stat-label">Attendance Rate</span>
+                            </div>
+                        </div>
+                        <div class="attendance-controls">
+                            <button onclick="markAllPresent()" class="btn-primary">
+                                <i class="fas fa-check-double"></i> Mark All Present
+                            </button>
+                            <button onclick="generateReport()" class="btn-secondary">
+                                <i class="fas fa-file-export"></i> Generate Report
+                            </button>
+                        </div>
+                        <table id="attendanceTable">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-user"></i> Student Name</th>
+                                    <th><i class="fas fa-id-card"></i> ID</th>
+                                    <th><i class="fas fa-clock"></i> Time</th>
+                                    <th><i class="fas fa-status"></i> Status</th>
+                                    <th><i class="fas fa-actions"></i> Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Aakash Kumar</td>
+                                    <td>STU001</td>
+                                    <td>10:05 AM</td>
+                                    <td><span class="status present">Present</span></td>
+                                    <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Divya Raj</td>
+                                    <td>STU002</td>
+                                    <td>10:02 AM</td>
+                                    <td><span class="status present">Present</span></td>
+                                    <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Rahul Sharma</td>
+                                    <td>STU003</td>
+                                    <td>-</td>
+                                    <td><span class="status absent">Absent</span></td>
+                                    <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Present</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
                 </div>
-                <div class="attendance-controls">
-                    <button onclick="markAllPresent()" class="btn-primary">
-                        <i class="fas fa-check-double"></i> Mark All Present
-                    </button>
-                    <button onclick="generateReport()" class="btn-secondary">
-                        <i class="fas fa-file-export"></i> Generate Report
-                    </button>
-                </div>
-                <table id="attendanceTable">
-                    <thead>
-                        <tr>
-                            <th><i class="fas fa-user"></i> Student Name</th>
-                            <th><i class="fas fa-id-card"></i> ID</th>
-                            <th><i class="fas fa-clock"></i> Time</th>
-                            <th><i class="fas fa-status"></i> Status</th>
-                            <th><i class="fas fa-actions"></i> Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Aakash Kumar</td>
-                            <td>STU001</td>
-                            <td>10:05 AM</td>
-                            <td><span class="status present">Present</span></td>
-                            <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td>
-                        </tr>
-                        <tr>
-                            <td>Divya Raj</td>
-                            <td>STU002</td>
-                            <td>10:02 AM</td>
-                            <td><span class="status present">Present</span></td>
-                            <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Absent</button></td>
-                        </tr>
-                        <tr>
-                            <td>Rahul Sharma</td>
-                            <td>STU003</td>
-                            <td>-</td>
-                            <td><span class="status absent">Absent</span></td>
-                            <td><button onclick="toggleAttendance(this)" class="btn-small">Mark Present</button></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-        </div>
 
-        <!-- Access Denied View -->
-        <div id="access-denied" style="display: none;">
-            <section class="about-dept">
-                <h2><i class="fas fa-exclamation-triangle"></i> Access Denied</h2>
-                <p>You do not have permission to access the attendance page. Please contact your administrator.</p>
-                <a href="index.html" class="btn-primary">Return to Home</a>
-            </section>
+                <!-- Access Denied View -->
+                <div id="access-denied" style="display: none; width:100%;max-width:none;">
+                    <section class="about-dept" style="width:100%;max-width:none;">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Access Denied</h2>
+                        <p>You do not have permission to access the attendance page. Please contact your administrator.</p>
+                        <a href="index.html" class="btn-primary">Return to Home</a>
+                    </section>
+                </div>
+            </div>
         </div>
     </main>
 
