@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress"></div>
+  
   <header>
     <nav class="navbar" aria-label="Main Navigation">
       <div class="nav-container">
@@ -51,18 +54,26 @@
   </header>
 
   <main>
-    <!-- Hero Section with Floating Elements -->
+    <!-- Hero Section with Floating Elements (full-width) -->
     <section class="hero-section" aria-label="Department Hero">
-      <div class="hero-background">
+      <!-- Video Background -->
+      <video autoplay loop muted playsinline poster="pictures/banner.jpg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+        <source src="pictures/campus video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <!-- Overlay for contrast (optional, can adjust opacity/color as needed) -->
+      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(29,66,138,0.55) 0%, rgba(46,90,160,0.35) 50%, rgba(135,206,235,0.15) 100%); z-index: 1;"></div>
+      <!-- Existing Floating Shapes and Content -->
+      <div class="hero-background" style="position: relative; z-index: 2;">
         <div class="floating-shapes" aria-hidden="true">
-          <div class="shape shape-1"></div>
-          <div class="shape shape-2"></div>
-          <div class="shape shape-3"></div>
-          <div class="shape shape-4"></div>
+          <div class="shape shape-1" data-parallax="0.3"></div>
+          <div class="shape shape-2" data-parallax="0.5"></div>
+          <div class="shape shape-3" data-parallax="0.2"></div>
+          <div class="shape shape-4" data-parallax="0.4"></div>
         </div>
       </div>
-      <div class="hero-content">
-        <h1 class="hero-title">
+      <div class="hero-content" style="position: relative; z-index: 3;">
+        <h1 class="hero-title typing-effect">
           <span class="title-line">AI ML &</span>
           <span class="title-line">Data Science</span>
         </h1>
@@ -73,411 +84,201 @@
         </div>
       </div>
     </section>
-
-    <!-- Carousel Section with Enhanced Animations -->
-    <section class="carousel-section" aria-label="Department Banner Carousel">
-      <div class="carousel-container">
-        <div class="slides active">
-          <img src="pictures/banner.jpg" alt="Department Banner" loading="lazy">
-          <div class="slide-overlay">
-            <h3>State-of-the-Art Infrastructure</h3>
-            <p>Cutting-edge labs and research facilities</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/DSC00604.jpeg" alt="Department Infrastructure" loading="lazy">
-          <div class="slide-overlay">
-            <h3>Industry Collaborations</h3>
-            <p>Partnerships with leading tech companies</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/DSC00625.jpeg" alt="Student Activities" loading="lazy">
-          <div class="slide-overlay">
-            <h3>Student Excellence</h3>
-            <p>Outstanding achievements and innovations</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/DSC00718.jpeg" alt="Campus Life" loading="lazy">
-          <div class="slide-overlay">
-            <h3>Campus Life</h3>
-            <p>Vibrant student community and events</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/DSC00909.jpeg" alt="Workshops" loading="lazy">
-          <div class="slide-overlay">
-            <h3>Workshops & Seminars</h3>
-            <p>Hands-on learning and expert talks</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/DSC00639.jpeg" alt="Research" loading="lazy">
-          <div class="slide-overlay">
-            <h3>Research Initiatives</h3>
-            <p>Innovative projects and research</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/csefest_20210105103524..jpg" alt="CSE Fest" loading="lazy">
-          <div class="slide-overlay">
-            <h3>CSE Fest</h3>
-            <p>Annual tech fest and competitions</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/cs_fill.jpg" alt="Coding Culture" loading="lazy">
-          <div class="slide-overlay">
-            <h3>Coding Culture</h3>
-            <p>Clubs, hackathons, and coding events</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/293874835_2021-06-28_12-24-23.jpg" alt="Student Projects" loading="lazy">
-          <div class="slide-overlay">
-            <h3>Student Projects</h3>
-            <p>Showcasing student innovations</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/facPUB.jpg" alt="Faculty Publications" loading="lazy">
-          <div class="slide-overlay">
-            <h3>Faculty Publications</h3>
-            <p>Research and academic excellence</p>
-          </div>
-        </div>
-        <div class="slides">
-          <img src="pictures/over_eee(2)(1).jpg" alt="Events" loading="lazy">
-          <div class="slide-overlay">
-            <h3>Events & Outreach</h3>
-            <p>Community engagement and outreach</p>
-          </div>
-        </div>
-        <div class="carousel-buttons" role="tablist" aria-label="Carousel navigation">
-          <span class="dot active" role="tab" aria-selected="true" aria-label="Slide 1"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 2"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 3"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 4"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 5"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 6"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 7"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 8"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 9"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 10"></span>
-          <span class="dot" role="tab" aria-selected="false" aria-label="Slide 11"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Main Content Area with Improved Layout -->
-    <div class="main-content-wrapper">
-      <!-- Primary Content -->
-      <article class="primary-content">
-        <!-- About Department Section -->
-        <section id="about" class="about-dept" aria-label="About the Department">
+    <div class="main-container">
+    <!-- ABOUT THE DEPARTMENT (detailed) -->
+    <section class="about-dept wide-section scroll-animate" data-animation="fadeInUp" aria-label="About the Department">
+      <div class="about-flex">
+        <div class="about-text">
           <header class="section-header">
             <h2 class="section-title">About the Department</h2>
             <div class="title-decoration"></div>
           </header>
-          <div class="about-content">
-            <p class="about-text">The Department of Artificial Intelligence (AI), Machine Learning (ML) and Data Science (DS) is dedicated to advancing cutting-edge technologies that are shaping the future. We focus on equipping students with strong theoretical foundations and practical skills in areas such as Artificial Intelligence, Machine Learning, deep learning, natural language processing, computer vision, data analytics, and intelligent systems.</p>
-            
-            <div class="vision-mission">
-              <article class="vision">
-                <header>
-                  <h3><i class="fas fa-eye"></i> Vision</h3>
-                </header>
-                <p>To excel in human-centred AI and data-driven innovation through ethical research, societal well-being, and transformative collaborations.</p>
-              </article>
-              <article class="mission">
-                <header>
-                  <h3><i class="fas fa-bullseye"></i> Mission</h3>
-                </header>
-                <ul>
-                  <li>Empowering individuals to ethically harness data and AI through accessible and value-driven curriculum.</li>
-                  <li>Foster a dynamic research environment that advances innovative and impactful solutions for the betterment of global well-being.</li>
-                  <li>Innovate scientific knowledge and Entrepreneurship through academia and Industry collaborations.</li>
-                </ul>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- HoD Message Section -->
-        <section class="hod-message" aria-label="Message from the HoD">
+          <p>The Department of Artificial Intelligence (AI), Machine Learning (ML) and Data Science (DS) at CHRIST (Deemed to be University), Kengeri Campus, offers three undergraduate programmes (BTech in AIML, BTech CSE Specialization in Data Science, BTech in CSE Specialization in AIML) and one postgraduate programme (MTech in Data Science). The department focuses on equipping students with strong theoretical foundations and practical skills in areas such as AI, ML, deep learning, NLP, computer vision, data analytics, and intelligent systems. The curriculum is designed to meet industry demands and foster innovation, creativity, and critical thinking. With experienced faculty, modern laboratories, and industry collaborations, the department offers a rich learning environment for research and development. Students are encouraged to participate in internships, real-time projects, and hackathons to gain hands-on experience. The department also promotes ethical AI practices through societal impact awareness. Graduates are well-prepared for careers in data science, AI research, software development, and analytics across various sectors, making them valuable contributors to the digital transformation of society.</p>
+        </div>
+        <div class="about-image">
+          <img src="pictures/banner.jpg" alt="Department Campus" />
+        </div>
+      </div>
+    </section>
+    <!-- VISION & MISSION -->
+    <section class="vision-mission wide-section scroll-animate" data-animation="fadeInUp" data-delay="200" aria-label="Vision and Mission">
+      <div class="vision-mission-split">
+        <div class="vision card">
           <header class="section-header">
-            <h2 class="section-title"><i class="fas fa-user-tie"></i> Message from the HoD</h2>
+            <h2 class="section-title"><i class="fas fa-eye"></i> Vision</h2>
             <div class="title-decoration"></div>
           </header>
-          <article class="hod-content">
-            <aside class="hod-image">
-              <div class="image-container">
-                <img src="pictures/hod.jpg" alt="Dr. Meera Nair - Head of Department" loading="lazy">
-                <div class="image-overlay"></div>
-              </div>
-            </aside>
-            <div class="hod-text">
-              <p>We are at the vanguard of a technological revolution in which data-driven solutions and intelligent systems are reshaping every industry. At CHRIST (Deemed to be University), the Department of AIML & DS is dedicated to fostering the next wave of researchers, innovators and moral AI experts who can develop significant answers to pressing problems.</p>
-              
-              <p>Academic rigour and experiential learning are integrated in our department. Our students participate in project-based learning, research, industry collaboration and internships as part of a comprehensive curriculum that is tailored to stay up with global advancements. We place a strong emphasis on holistic education, which promotes societal impact, interdisciplinary learning, and critical thinking.</p>
-              
-              <p>The department's commitment to excellence is reflected in our state-of-the-art infrastructure, industry partnerships, and a curriculum that balances theoretical knowledge with practical applications. Our faculty members are not just educators but also active researchers and industry practitioners who bring real-world insights into the classroom.</p>
-              
-              <p>As we navigate the rapidly evolving landscape of AI and Data Science, our focus remains on developing ethical AI practitioners who understand the societal implications of their work. We believe in creating technology that serves humanity and contributes to sustainable development.</p>
-              
-              <p>I invite you to join us in this exciting journey of discovery and innovation, where we shape the future of technology while upholding the highest standards of academic excellence and ethical responsibility.</p>
-              
-              <footer class="hod-signature">
-                <strong>Dr. Michael Moses T</strong><br>
-                <span>Head of Department<br>AI ML & Data Science</span>
-              </footer>
-            </div>
-          </article>
-        </section>
-
-        <!-- Academic Programs Section -->
-        <section class="programs" aria-label="Academic Programs">
+          <p>To excel in human-centred AI and data-driven innovation through ethical research, societal well-being, and transformative collaborations.</p>
+        </div>
+        <div class="mission card">
           <header class="section-header">
-            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Academic Programs</h2>
+            <h2 class="section-title"><i class="fas fa-bullseye"></i> Mission</h2>
             <div class="title-decoration"></div>
           </header>
-          <div class="programs-grid">
-            <article class="program-card">
-              <div class="card-icon">
-                <i class="fas fa-robot"></i>
-              </div>
-              <header>
-                <h3>BTech in AIML</h3>
-              </header>
-              <p>Bachelor of Technology in Artificial Intelligence and Machine Learning</p>
-            </article>
-            <article class="program-card">
-              <div class="card-icon">
-                <i class="fas fa-database"></i>
-              </div>
-              <header>
-                <h3>BTech in CSE Specialization in Data Science</h3>
-              </header>
-              <p>Computer Science Engineering with Data Science specialization</p>
-            </article>
-            <article class="program-card">
-              <div class="card-icon">
-                <i class="fas fa-brain"></i>
-              </div>
-              <header>
-                <h3>BTech in CSE Specialization in AIML</h3>
-              </header>
-              <p>Computer Science Engineering with AI/ML specialization</p>
-            </article>
-            <article class="program-card">
-              <div class="card-icon">
-                <i class="fas fa-chart-line"></i>
-              </div>
-              <header>
-                <h3>MTech in Data Science</h3>
-              </header>
-              <p>Master of Technology in Data Science</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- Key Features Section -->
-        <section class="key-features" aria-label="Key Features">
-          <header class="section-header">
-            <h2 class="section-title"><i class="fas fa-star"></i> Key Features</h2>
-            <div class="title-decoration"></div>
-          </header>
-          <div class="features-grid">
-            <article class="feature-card">
-              <div class="feature-icon">
-                <i class="fas fa-server"></i>
-              </div>
-              <header>
-                <h3>High-Performance Computing Labs</h3>
-              </header>
-              <p>Equipped with GPUs and access to cloud platforms (AWS, Azure, Google Cloud) and data science tools.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">
-                <i class="fas fa-chalkboard-teacher"></i>
-              </div>
-              <header>
-                <h3>Industry-Aligned Curriculum</h3>
-              </header>
-              <p>Covers AI, ML, deep learning, NLP, computer vision, and big data analytics with tools like Python, TensorFlow, PyTorch, R, and Spark.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">
-                <i class="fas fa-microscope"></i>
-              </div>
-              <header>
-                <h3>Active Research</h3>
-              </header>
-              <p>Research in areas like explainable AI, generative models, ethical AI and data science with faculty-students' publications in reputed journals and conferences.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">
-                <i class="fas fa-handshake"></i>
-              </div>
-              <header>
-                <h3>Industry Collaborations</h3>
-              </header>
-              <p>Intense industry-academia interface with leading companies like CISCO, REDHAT, Mongo DB, Festo and ORACLE Academy with certifications in AIML/DS.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">
-                <i class="fas fa-briefcase"></i>
-              </div>
-              <header>
-                <h3>Strong Placement Records</h3>
-              </header>
-              <p>Support on resume-building, interview prep and career counselling sessions.</p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon">
-                <i class="fas fa-users"></i>
-              </div>
-              <header>
-                <h3>Project-Based Learning</h3>
-              </header>
-              <p>Students participate in internships, real-time projects and hackathons to gain hands-on experience.</p>
-            </article>
-          </div>
-        </section>
-      </article>
-
-      <!-- Sidebar Content -->
-      <aside class="sidebar-content" aria-label="Department Highlights and News">
-        <!-- Department Statistics -->
-        <section class="stats" aria-label="Department Statistics">
-          <header class="section-header">
-            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Department Highlights</h2>
-            <div class="title-decoration"></div>
-          </header>
-          <div class="stats-container">
-            <article class="stat-item">
-              <div class="stat-icon">
-                <i class="fas fa-graduation-cap"></i>
-              </div>
-              <span class="stat-number">4</span>
-              <span class="stat-label">Academic Programs</span>
-            </article>
-            <article class="stat-item">
-              <div class="stat-icon">
-                <i class="fas fa-user-tie"></i>
-              </div>
-              <span class="stat-number">30+</span>
-              <span class="stat-label">Faculty Members</span>
-            </article>
-            <article class="stat-item">
-              <div class="stat-icon">
-                <i class="fas fa-handshake"></i>
-              </div>
-              <span class="stat-number">5+</span>
-              <span class="stat-label">Industry Partners</span>
-            </article>
-            <article class="stat-item">
-              <div class="stat-icon">
-                <i class="fas fa-trophy"></i>
-              </div>
-              <span class="stat-number">95%+</span>
-              <span class="stat-label">Placement Rate</span>
-            </article>
-          </div>
-        </section>
-
-        <!-- Student Achievements -->
-        <section class="achievements" aria-label="Student Achievements">
-          <header class="section-header">
-            <h2 class="section-title">Student Achievements</h2>
-            <div class="title-decoration"></div>
-          </header>
-          <ul class="achievements-list">
-            <li class="achievement-item">
-              <div class="achievement-icon">
-                <i class="fas fa-trophy"></i>
-              </div>
-              <span>Students participate in national and international hackathons and competitions.</span>
-            </li>
-            <li class="achievement-item">
-              <div class="achievement-icon">
-                <i class="fas fa-star"></i>
-              </div>
-              <span>Research publications in reputed journals and conferences.</span>
-            </li>
-            <li class="achievement-item">
-              <div class="achievement-icon">
-                <i class="fas fa-medal"></i>
-              </div>
-              <span>Placements in top tech companies and research organizations.</span>
-            </li>
+          <ul>
+            <li>Empowering individuals to ethically harness data and AI through accessible and value-driven curriculum.</li>
+            <li>Foster a dynamic research environment that advances innovative and impactful solutions for the betterment of global well-being.</li>
+            <li>Innovate scientific knowledge and entrepreneurship through academia and industry collaborations.</li>
           </ul>
-        </section>
-
-        <!-- Events and News -->
-        <section class="events-news" aria-label="Events and News">
-          <header class="section-header">
-            <h2 class="section-title">Events & News</h2>
-            <div class="title-decoration"></div>
-          </header>
-          <ul class="events-list">
-            <li class="event-item">
-              <div class="event-icon">
-                <i class="fas fa-calendar-alt"></i>
-              </div>
-              <span>Regular workshops and industry hands-on sessions on latest technologies in AI and data science.</span>
-            </li>
-            <li class="event-item">
-              <div class="event-icon">
-                <i class="fas fa-chalkboard-teacher"></i>
-              </div>
-              <span>Industry collaboration sessions with leading tech companies.</span>
-            </li>
-            <li class="event-item">
-              <div class="event-icon">
-                <i class="fas fa-handshake"></i>
-              </div>
-              <span>Research collaborations and academic partnerships.</span>
-            </li>
-          </ul>
-        </section>
-      </aside>
-    </div>
-
+        </div>
+      </div>
+    </section>
+    <!-- PROGRAMMES OFFERED -->
+    <section class="programmes-offered scroll-animate" data-animation="fadeInUp" data-delay="400" aria-label="Programmes Offered">
+      <header class="section-header">
+        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Programmes Offered</h2>
+        <div class="title-decoration"></div>
+      </header>
+      <div class="programmes-grid">
+        <div class="programme-card scroll-animate" data-animation="scaleIn" data-delay="100">
+          <h3>BTech in Artificial Intelligence & Machine Learning</h3>
+          <p>Comprehensive undergraduate programme building strong academic and professional foundations in AI, ML, deep learning, and data-driven technologies.</p>
+        </div>
+        <div class="programme-card scroll-animate" data-animation="scaleIn" data-delay="200">
+          <h3>BTech in CSE (Specialization in Data Science)</h3>
+          <p>Focuses on core computer science with an emphasis on data science, big data analytics, and statistical modeling, equipping students for roles in data-driven organizations.</p>
+        </div>
+        <div class="programme-card scroll-animate" data-animation="scaleIn" data-delay="300">
+          <h3>BTech in CSE (Specialization in AIML)</h3>
+          <p>Combines computer science fundamentals with advanced AI and ML concepts, enabling students to develop intelligent systems and innovative solutions.</p>
+        </div>
+        <div class="programme-card scroll-animate" data-animation="scaleIn" data-delay="400">
+          <h3>MTech in Data Science</h3>
+          <p>Postgraduate programme focused on advanced data analytics, machine learning, and research, designed for those aiming for leadership roles in data science and academia.</p>
+        </div>
+      </div>
+    </section>
+    <!-- MESSAGE FROM THE HOD -->
+    <section class="hod-message scroll-animate" data-animation="fadeInUp" data-delay="600" aria-label="Message from the HoD">
+      <header class="section-header">
+        <h2 class="section-title"><i class="fas fa-user-tie"></i> Message from the HoD</h2>
+        <div class="title-decoration"></div>
+      </header>
+      <div class="hod-content">
+        <aside class="hod-image">
+          <div class="image-container">
+            <img src="pictures/hod.jpg" alt="Dr. Michael Moses T - Head of Department">
+          </div>
+        </aside>
+        <div class="hod-text">
+          <p>We are at the vanguard of a technological revolution in which data-driven solutions and intelligent systems are reshaping every industry. At CHRIST (Deemed to be University), the Department of AIML & DS is dedicated to fostering the next wave of researchers, innovators and moral AI experts who can develop significant answers to pressing problems. Academic rigour and experiential learning are integrated in our department. Our students participate in project-based learning, research, industry collaboration and internships as part of a comprehensive curriculum that is tailored to stay up with global advancements. We place a strong emphasis on holistic education, which promotes societal impact, interdisciplinary learning, and critical thinking. We take great pride in the lively learning environment we foster, our committed faculty and our active student body. As we expand, we want to establish ourselves as a centre for innovation and teaching in the fields of artificial intelligence, machine learning and data science. I encourage you to investigate the opportunities in our department and work with us to create a future.</p>
+          <footer class="hod-signature">
+            <strong>Dr. Michael Moses T</strong><br>
+            <span>Head of Department<br>AI ML & Data Science</span><br>
+            <span>Email: hod.aiml@christuniversity.in</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+    <!-- ACHIEVEMENTS & RECOGNITIONS -->
+    <section class="achievements-recognitions scroll-animate" data-animation="fadeInLeft" data-delay="800">
+      <header class="section-header">
+        <h2 class="section-title"><i class="fas fa-award"></i> Achievements & Recognitions</h2>
+        <div class="title-decoration"></div>
+      </header>
+      <ul>
+        <li class="scroll-animate" data-animation="fadeInUp" data-delay="100">Dr. Michael Moses T, faculty member, awarded the Chief Minister's Commendation for exemplary service.</li>
+        <li class="scroll-animate" data-animation="fadeInUp" data-delay="200">Active research in explainable AI, generative models, ethical AI, and data science with faculty-student publications in reputed journals and conferences.</li>
+        <li class="scroll-animate" data-animation="fadeInUp" data-delay="300">MoU Signing Ceremony with QNu Labs, Bangalore, and collaborations with CISCO, REDHAT, Mongo DB, Festo, and ORACLE Academy.</li>
+        <li class="scroll-animate" data-animation="fadeInUp" data-delay="400">Strong placement records with resume-building, interview prep, and career counselling sessions.</li>
+        <li class="scroll-animate" data-animation="fadeInUp" data-delay="500">Student participation in national and international hackathons, workshops, and competitions.</li>
+      </ul>
+    </section>
+    <!-- PUBLICATIONS -->
+    <section class="publications scroll-animate" data-animation="fadeInRight" data-delay="1000">
+      <header class="section-header">
+        <h2 class="section-title"><i class="fas fa-book"></i> Publications</h2>
+        <div class="title-decoration"></div>
+      </header>
+      <ul>
+        <li class="scroll-animate" data-animation="fadeInUp" data-delay="100">Faculty and students have published research in reputed journals and conferences in areas such as explainable AI, generative models, and ethical AI.</li>
+        <li class="scroll-animate" data-animation="fadeInUp" data-delay="200">For a full list of publications, visit the <a href="https://bkc.christuniversity.in/departments/bangalore-kengeri-campus/school-of-engineering-and-technology/ai-ml-and-data-science" target="_blank" rel="noopener">department website</a>.</li>
+      </ul>
+    </section>
+    <!-- RECENT EVENTS -->
+    <section class="recent-events scroll-animate" data-animation="fadeInUp" data-delay="1200">
+      <header class="section-header">
+        <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Recent Events</h2>
+        <div class="title-decoration"></div>
+      </header>
+      <div class="events-grid">
+        <div class="event-card scroll-animate" data-animation="scaleIn" data-delay="100">
+          <h3>FIT FACULTY FIT FUTURE</h3>
+          <p><strong>Date:</strong> 26 July 2025</p>
+          <p>Faculty fitness event for all Bangalore campuses. Block V, Seminar Hall.</p>
+        </div>
+        <div class="event-card scroll-animate" data-animation="scaleIn" data-delay="200">
+          <h3>Self Defence Workshop for Women</h3>
+          <p><strong>Date:</strong> 21 July 2025</p>
+          <p>Open for all girl students and lady faculties. Open Auditorium.</p>
+        </div>
+        <div class="event-card scroll-animate" data-animation="scaleIn" data-delay="300">
+          <h3>MoU Signing Ceremony</h3>
+          <p><strong>Date:</strong> 16 July 2025</p>
+          <p>MoU between AIML & DS, CSE, and QNu Labs, Bangalore (quantum security).</p>
+        </div>
+        <div class="event-card scroll-animate" data-animation="scaleIn" data-delay="400">
+          <h3>Orientation Programme for Freshmen Year</h3>
+          <p><strong>Date:</strong> 14-18 July 2025</p>
+          <p>Welcome and orientation for new students. Kengeri Campus.</p>
+        </div>
+      </div>
+    </section>
+    <!-- FACULTY LIST -->
+    <section class="faculty-list scroll-animate" data-animation="fadeInUp" data-delay="1400">
+      <header class="section-header">
+        <h2 class="section-title"><i class="fas fa-users"></i> Faculty List</h2>
+        <div class="title-decoration"></div>
+      </header>
+      <div class="faculty-list-grid">
+        <div class="faculty-card scroll-animate" data-animation="bounceIn" data-delay="100">
+          <img src="pictures/hod.jpg" alt="Dr. Michael Moses T">
+          <h3>Dr. Michael Moses T</h3>
+          <p>Head of Department, AIML & DS</p>
+        </div>
+      </div>
+    </section>
+    <!-- DISTINGUISHED ALUMNI -->
+    <section class="distinguished-alumni scroll-animate" data-animation="fadeInUp" data-delay="1600">
+      <header class="section-header">
+        <h2 class="section-title"><i class="fas fa-user-graduate"></i> Distinguished Alumni</h2>
+        <div class="title-decoration"></div>
+      </header>
+      <div class="alumni-list-grid">
+        <div class="alumni-card scroll-animate" data-animation="bounceIn" data-delay="100">
+          <img src="pictures/campus_pic.jpg" alt="Distinguished Alumni">
+          <h3>Alumni Name</h3>
+          <p>Notable achievement or current position</p>
+        </div>
+      </div>
+    </section>
     <!-- Contact and Location Section -->
-    <section class="contact-location" aria-label="Contact and Location">
+    <section class="contact-location scroll-animate" data-animation="fadeInUp" data-delay="1800" aria-label="Contact and Location">
       <header class="section-header">
         <h2 class="section-title">Contact & Location</h2>
         <div class="title-decoration"></div>
       </header>
       <div class="contact-content">
         <div class="contact-info">
-          <article class="contact-item">
-            <div class="contact-icon">
-              <i class="fas fa-map-marker-alt"></i>
-            </div>
+          <article class="contact-item scroll-animate" data-animation="fadeInLeft" data-delay="100">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
             <div class="contact-details">
-              <h4>Address</h4>
-              <p>Bangalore Kengeri Campus, Christ (Deemed to be University), India</p>
+              <h4>Kengeri Campus Address</h4>
+              <p>Kanmanike, Kumbalgodu, Mysore Road, Bangalore, Karnataka - 560074</p>
             </div>
           </article>
-          <article class="contact-item">
-            <div class="contact-icon">
-              <i class="fas fa-envelope"></i>
-            </div>
+          <article class="contact-item scroll-animate" data-animation="fadeInLeft" data-delay="200">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
             <div class="contact-details">
               <h4>Email</h4>
-              <p>aiml@christuniversity.in</p>
+              <p>mail@christuniversity.in</p>
             </div>
           </article>
-          <article class="contact-item">
-            <div class="contact-icon">
-              <i class="fas fa-phone"></i>
-            </div>
+          <article class="contact-item scroll-animate" data-animation="fadeInLeft" data-delay="300">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
             <div class="contact-details">
               <h4>Phone</h4>
-              <p>+91-804012 9100 / 9600</p>
+              <p>+91 804012 9100 / 9600</p>
             </div>
           </article>
         </div>
@@ -487,17 +288,66 @@
             <div class="image-overlay"></div>
           </div>
         </aside>
+        <div class="university-contact">
+          <h3><i class="fas fa-university"></i> University Contact</h3>
+          <p><strong>Kengeri Campus Address:</strong> Kanmanike, Kumbalgodu, Mysore Road, Bangalore, Karnataka - 560074</p>
+          <p><strong>Email:</strong> mail@christuniversity.in</p>
+          <p><strong>Phone:</strong> +91 804012 9100 / 9600</p>
+          <p><a href="https://christuniversity.in/" target="_blank" rel="noopener">Visit Christ University Website</a></p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <!-- Department Gallery (full-width) -->
+    <section class="department-gallery scroll-animate" data-animation="fadeInUp" data-delay="2000">
+      <header class="section-header">
+        <h2 class="section-title"><i class="fas fa-images"></i> Department Gallery</h2>
+        <div class="title-decoration"></div>
+      </header>
+      <div class="gallery-grid">
+        <figure class="scroll-animate" data-animation="scaleIn" data-delay="100">
+          <img src="pictures/campus_pic.jpg" alt="Campus View">
+          <figcaption>Campus View</figcaption>
+        </figure>
+        <figure class="scroll-animate" data-animation="scaleIn" data-delay="200">
+          <img src="pictures/DSC00604.jpeg" alt="Lab Session">
+          <figcaption>AI/ML Lab Session</figcaption>
+        </figure>
+        <figure class="scroll-animate" data-animation="scaleIn" data-delay="300">
+          <img src="pictures/DSC00625.jpeg" alt="Student Activities">
+          <figcaption>Student Activities</figcaption>
+        </figure>
+        <figure class="scroll-animate" data-animation="scaleIn" data-delay="400">
+          <img src="pictures/DSC00718.jpeg" alt="Campus Life">
+          <figcaption>Campus Life</figcaption>
+        </figure>
+        <figure class="scroll-animate" data-animation="scaleIn" data-delay="500">
+          <img src="pictures/DSC00909.jpeg" alt="Workshops">
+          <figcaption>Workshops & Seminars</figcaption>
+        </figure>
+        <figure class="scroll-animate" data-animation="scaleIn" data-delay="600">
+          <img src="pictures/over_eee(2)(1).jpg" alt="Department Location">
+          <figcaption>Department Location</figcaption>
+        </figure>
+        <figure class="scroll-animate" data-animation="scaleIn" data-delay="700">
+          <img src="pictures/facPUB.jpg" alt="Faculty Publications">
+          <figcaption>Faculty Publications</figcaption>
+        </figure>
+        <figure class="scroll-animate" data-animation="scaleIn" data-delay="800">
+          <img src="pictures/campus video.mp4" alt="Campus Video" poster="pictures/banner.jpg">
+          <figcaption>Campus Video</figcaption>
+        </figure>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="scroll-animate" data-animation="fadeInUp" data-delay="2200">
     <div class="footer-content">
-      <div class="footer-section">
+      <div class="footer-section scroll-animate" data-animation="fadeInLeft" data-delay="100">
         <h4><i class="fas fa-university"></i> AIML & DS Department</h4>
         <p>Empowering students with cutting-edge AI and Machine Learning education.</p>
       </div>
-      <div class="footer-section">
+      <div class="footer-section scroll-animate" data-animation="fadeInUp" data-delay="200">
         <h4><i class="fas fa-link"></i> Quick Links</h4>
         <ul>
           <li><a href="academics.html">Academics</a></li>
@@ -506,14 +356,19 @@
           <li><a href="directory.html">Directory</a></li>
         </ul>
       </div>
-      <div class="footer-section">
+      <div class="footer-section scroll-animate" data-animation="fadeInRight" data-delay="300">
         <h4><i class="fas fa-envelope"></i> Contact</h4>
-        <p>Email: aiml@christuniversity.in</p>
-        <p>Phone: +91-804012 9100 / 9600</p>
+        <p>Email: mail@christuniversity.in</p>
+        <p>Phone: +91 804012 9100 / 9600</p>
+        <p><a href="https://christuniversity.in/" target="_blank" rel="noopener">Visit Christ University Website</a></p>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2025 AIML & DS Department, Christ (Deemed to be University). All rights reserved.</p>
+      <p>&copy; 2025 AIML & DS Department, Christ (Deemed to be University). All rights reserved. | Vision: Excellence and Service</p>
+      <div style="text-align:center; font-size:0.95em; margin-top:8px;">
+        <span><strong>CHRIST (Deemed to be University) Vision:</strong> Excellence and Service</span> |
+        <span><strong>Mission:</strong> Nurturing ground for holistic development and societal contribution.</span>
+      </div>
     </div>
   </footer>
 
